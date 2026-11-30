@@ -27,6 +27,28 @@ export const vhf = quizCourse({
         ['Le canal 16 doit être réservé aux appels et à la sécurité.', true],
         ['On peut discuter longuement sur le canal 16 s’il n’y a pas de détresse.', false],
       ],
+      exam: [
+        {
+          prompt: 'Le canal 16 :',
+          statements: [
+            ['sert aux appels et à la détresse', true],
+            ['est veillé par les CROSS', true],
+            ['sert aux longues conversations entre amis', false],
+            ['est réservé aux capitaineries des ports', false],
+          ],
+          explanation: 'Canal 16 : appel, détresse, urgence et sécurité ; tout le monde l’écoute, les CROSS aussi.',
+        },
+        {
+          prompt: 'J’appelle un ami sur le canal 16 pour discuter :',
+          statements: [
+            ['je lui propose de passer sur un canal de travail', true],
+            ['nous restons sur le 16, il n’y a pas de détresse', false],
+            ['nous passons sur le canal 70 pour parler', false],
+            ['nous passons sur le 9, le canal des plaisanciers', false],
+          ],
+          explanation: 'Sur le 16, appels courts ; on dégage sur un canal de travail (6, 8, 72, 77). Le 70 est réservé à l’ASN.',
+        },
+      ],
     },
     {
       id: 'ch-work', name: 'Canaux de travail', visual: picto('swap', 'vhf'),
@@ -40,6 +62,18 @@ export const vhf = quizCourse({
         ['Les canaux 6, 8, 72 et 77 sont des canaux navire à navire.', true],
         ['Le canal 70 sert aux conversations entre plaisanciers.', false],
       ],
+      exam: [
+        {
+          prompt: 'Pour joindre la capitainerie d’un port de plaisance :',
+          statements: [
+            ['j’appelle le plus souvent sur le canal 9', true],
+            ['j’appelle sur le canal 70, celui des ports', false],
+            ['j’appelle sur le 72, réservé aux capitaineries', false],
+            ['j’envoie une alerte ASN', false],
+          ],
+          explanation: 'Capitaineries : le plus souvent le 9. Le 72 sert entre navires, le 70 à l’ASN.',
+        },
+      ],
     },
     {
       id: 'licence-vhf', name: 'Qui peut utiliser une VHF ?', visual: picto('idcard', 'vhf'),
@@ -51,6 +85,18 @@ export const vhf = quizCourse({
       statements: [
         ['Le permis plaisance permet d’utiliser une VHF dans les eaux territoriales françaises.', true],
         ['Le permis côtier remplace le CRR dans les eaux internationales.', false],
+      ],
+      exam: [
+        {
+          prompt: 'J’ai le permis côtier et une VHF fixe à bord :',
+          statements: [
+            ['je peux l’utiliser dans les eaux françaises', true],
+            ['hors des eaux françaises, il me faut le CRR', true],
+            ['il me faut aussi le CRR, même dans les eaux françaises', false],
+            ['seule une VHF portable de 6 W m’est permise', false],
+          ],
+          explanation: 'Dans les eaux françaises, le permis suffit pour toute VHF ; au-delà, il faut le CRR.',
+        },
       ],
     },
     {
@@ -65,6 +111,28 @@ export const vhf = quizCourse({
         ['Le MMSI identifie le bateau lors d’une alerte ASN.', true],
         ['On parle sur le canal 70 pour donner son message de détresse.', false],
       ],
+      exam: [
+        {
+          prompt: 'J’appuie sur le bouton DISTRESS de ma VHF ASN :',
+          statements: [
+            ['l’alerte part sur le canal 70', true],
+            ['elle transmet mon MMSI', true],
+            ['je donne ensuite mon message sur le 70', false],
+            ['elle envoie ma position même sans GPS relié', false],
+          ],
+          explanation: 'L’alerte ASN part sur le 70 avec le MMSI (et la position si la VHF est reliée au GPS) ; le message MAYDAY se dit ensuite sur le 16.',
+        },
+        {
+          prompt: 'Mon numéro MMSI :',
+          statements: [
+            ['compte 9 chiffres', true],
+            ['compte 6 chiffres, comme un code postal', false],
+            ['commence par 33, comme le téléphone', false],
+            ['change à chaque sortie en mer', false],
+          ],
+          explanation: 'MMSI : 9 chiffres, commençant par 226, 227 ou 228 en France ; il identifie le bateau.',
+        },
+      ],
     },
     {
       id: 'cross', name: 'Le sauvetage en mer', visual: picto('helicopter', 'vhf'),
@@ -76,6 +144,18 @@ export const vhf = quizCourse({
       statements: [
         ['Le 196 permet de joindre le CROSS par téléphone.', true],
         ['La SNSM est un service payant de remorquage.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Le CROSS :',
+          statements: [
+            ['coordonne le sauvetage en mer', true],
+            ['se joint au 196 par téléphone', true],
+            ['est un service payant de remorquage', false],
+            ['n’écoute que le canal 9 des ports', false],
+          ],
+          explanation: 'Les CROSS coordonnent le sauvetage, veillent le 16 et se joignent au 196. La SNSM fait beaucoup d’interventions.',
+        },
       ],
     },
     {
@@ -90,6 +170,28 @@ export const vhf = quizCourse({
         ['Un message MAYDAY passe avant tous les autres.', true],
         ['On lance un MAYDAY pour une simple panne de moteur par beau temps près du port.', false],
       ],
+      exam: [
+        {
+          prompt: 'Mon bateau prend l’eau et coule, nous allons l’abandonner :',
+          statements: [
+            ['je lance un MAYDAY sur le 16', true],
+            ['après mon identité, je donne ma position', true],
+            ['je lance un PAN PAN, personne n’est encore à l’eau', false],
+            ['j’attends d’être à l’eau pour appeler', false],
+          ],
+          explanation: 'Danger grave et imminent : MAYDAY. Après « ici [nom du bateau] », la position vient en premier.',
+        },
+        {
+          prompt: 'Je lance un MAYDAY pour :',
+          statements: [
+            ['un danger grave et imminent', true],
+            ['une simple panne près du port, par beau temps', false],
+            ['signaler un conteneur à la dérive', false],
+            ['demander la météo du lendemain', false],
+          ],
+          explanation: 'MAYDAY : danger grave et imminent, aide immédiate. Un conteneur à la dérive, c’est SÉCURITÉ.',
+        },
+      ],
     },
     {
       id: 'panpan', name: 'PAN PAN : urgence', visual: picto('alert', 'vhf'),
@@ -101,6 +203,18 @@ export const vhf = quizCourse({
       statements: [
         ['PAN PAN signale une urgence sans danger immédiat pour la vie.', true],
         ['PAN PAN passe avant MAYDAY.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Panne de moteur au large : je dérive lentement, personne n’est en danger.',
+          statements: [
+            ['Je lance un PAN PAN.', true],
+            ['Je lance un MAYDAY.', false],
+            ['Je lance un SÉCURITÉ.', false],
+            ['Je n’ai rien à signaler à la radio.', false],
+          ],
+          explanation: 'Problème sérieux sans danger immédiat pour la vie : PAN PAN, l’urgence.',
+        },
       ],
     },
     {
@@ -114,6 +228,18 @@ export const vhf = quizCourse({
         ['Un bulletin d’avis de coup de vent est annoncé par « SÉCURITÉ ».', true],
         ['« SÉCURITÉ » sert à demander un remorquage urgent.', false],
       ],
+      exam: [
+        {
+          prompt: 'Je constate qu’une bouée cardinale a disparu :',
+          statements: [
+            ['je lance un message SÉCURITÉ', true],
+            ['c’est une information pour les autres navigateurs', true],
+            ['je lance un MAYDAY, c’est un danger pour tous', false],
+            ['je lance un PAN PAN, c’est une urgence', false],
+          ],
+          explanation: 'SÉCURITÉ : information pour la sécurité de la navigation ou la météo.',
+        },
+      ],
     },
     {
       id: 'english', name: 'Anglais de base', visual: picto('english', 'vhf'),
@@ -126,6 +252,18 @@ export const vhf = quizCourse({
       statements: [
         ['« Roger » signifie « reçu ».', true],
         ['« Over » signifie que la communication est terminée.', false],
+      ],
+      exam: [
+        {
+          prompt: 'À la VHF, j’ai fini de parler et j’attends la réponse. Je dis :',
+          statements: [
+            ['« Over »', true],
+            ['« Out »', false],
+            ['« Say again »', false],
+            ['« Roger »', false],
+          ],
+          explanation: 'Over : à vous. Out : terminé. Say again : répétez. Roger : reçu.',
+        },
       ],
     },
   ],

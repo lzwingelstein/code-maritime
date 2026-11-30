@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { COURSES, EXAM_COURSES, findLesson, LESSON_IDS } from './index'
 import { PICTOS, TONES } from './pictos'
+import { seeded } from '~/engine/random'
 
 describe('courses', () => {
   it('lesson ids are unique across courses', () => {
@@ -43,6 +44,17 @@ describe('sheet pictures', () => {
           expect(TONES[v.tone], `${c.id}/${id}`).toBeDefined()
         }
       }
+    }
+  })
+})
+
+describe('exam-format questions', () => {
+  it('every card of every exam unit has at least one, asked in its review', () => {
+    for (const course of EXAM_COURSES) {
+      const review = course.lessons.find(l => l.plan.review)!
+      expect(review.plan.kinds, course.id).toContain('exam')
+      const generate = course.generator(review)
+      for (const id of review.plan.cards) expect(generate(id, 'exam', seeded(1)), `${course.id}/${id}`).not.toBeNull()
     }
   })
 })

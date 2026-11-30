@@ -74,6 +74,18 @@ export const meteo = quizCourse({
         ['Force 5 Beaufort correspond à un grand frais.', false],
         ['L’échelle de Beaufort va de 0 à 12.', true],
       ],
+      exam: [
+        {
+          prompt: 'Le bulletin annonce force 7 :',
+          statements: [
+            ['c’est un grand frais', true],
+            ['le vent moyen sera de 28 à 33 nœuds', true],
+            ['c’est un vent frais, de 22 à 27 nœuds', false],
+            ['c’est un coup de vent, de 34 à 40 nœuds', false],
+          ],
+          explanation: 'Force 6 : vent frais (22-27 nœuds). Force 7 : grand frais (28-33). Force 8 : coup de vent (34-40).',
+        },
+      ],
     },
     {
       id: 'beaufort-knots', name: 'Forces et nœuds', visual: picto('gauge', 'meteo'),
@@ -82,6 +94,18 @@ export const meteo = quizCourse({
       statements: [
         ['Un vent moyen de 30 nœuds correspond à force 7.', true],
         ['La force Beaufort se calcule sur les rafales les plus fortes.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Vent moyen de 24 nœuds, rafales à 35 :',
+          statements: [
+            ['c’est force 6', true],
+            ['c’est force 8, à cause des rafales', false],
+            ['c’est force 4', false],
+            ['c’est force 7, la moyenne des deux', false],
+          ],
+          explanation: 'La force Beaufort se lit sur le vent moyen : 22 à 27 nœuds, force 6. Les rafales comptent pour décider de sortir.',
+        },
       ],
     },
     {
@@ -96,6 +120,28 @@ export const meteo = quizCourse({
         ['Un avis de grand frais correspond à force 7.', true],
         ['Un BMS est un bulletin de beau temps.', false],
       ],
+      exam: [
+        {
+          prompt: 'Un avis de grand frais est annoncé pour cet après-midi :',
+          statements: [
+            ['le vent moyen atteindra force 7', true],
+            ['en plaisance côtière, je reste au port', true],
+            ['je sors ce matin, tant que la mer reste calme', false],
+            ['c’est un bulletin de beau temps pour la plaisance', false],
+          ],
+          explanation: 'Avis de grand frais : force 7, un BMS. En plaisance côtière, on reste au port.',
+        },
+        {
+          prompt: 'Un « avis de coup de vent » annonce :',
+          statements: [
+            ['un vent de force 8', true],
+            ['un vent de force 6', false],
+            ['un vent de force 10', false],
+            ['une mer calme, sans vent', false],
+          ],
+          explanation: 'Grand frais 7, coup de vent 8, fort coup de vent 9, tempête 10.',
+        },
+      ],
     },
     {
       id: 'sources', name: 'Où trouver la météo', visual: picto('antenna', 'meteo'),
@@ -109,6 +155,18 @@ export const meteo = quizCourse({
         ['Les capitaineries affichent les prévisions de météo marine.', true],
         ['Le canal 16 est le canal où l’on discute de la météo avec les autres plaisanciers.', false],
       ],
+      exam: [
+        {
+          prompt: 'Le bulletin météo côte de Météo-France :',
+          statements: [
+            ['est diffusé en VHF par les CROSS', true],
+            ['couvre jusqu’à 20 milles', true],
+            ['est lu en entier sur le canal 16', false],
+            ['n’existe que sur papier, à la capitainerie', false],
+          ],
+          explanation: 'Bulletin côte : jusqu’à 20 milles, diffusé par les CROSS (annoncé sur le 16, lu sur un canal de travail), affiché au port et en ligne.',
+        },
+      ],
     },
     {
       id: 'sea-state', name: 'L’état de la mer', visual: picto('waves', 'meteo'),
@@ -117,6 +175,18 @@ export const meteo = quizCourse({
       statements: [
         ['Une mer « agitée » a des vagues de 1,25 à 2,5 m.', true],
         ['Une mer « belle » a des vagues de plus de 2 m.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Le bulletin annonce une mer agitée :',
+          statements: [
+            ['les vagues font de 1,25 à 2,5 m', true],
+            ['les vagues font moins de 0,5 m, mer belle', false],
+            ['les vagues dépassent 6 m, mer grosse', false],
+            ['la mer est calme, sans aucune vague', false],
+          ],
+          explanation: 'Belle : jusqu’à 0,5 m ; peu agitée : 1,25 m ; agitée : 2,5 m ; forte : 4 m.',
+        },
       ],
     },
     {
@@ -130,6 +200,28 @@ export const meteo = quizCourse({
       statements: [
         ['Le vent contre le courant rend la mer plus dure.', true],
         ['Une fois en mer, il est inutile de réécouter les bulletins.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Je prépare une sortie pour la matinée :',
+          statements: [
+            ['je regarde la prévision pour toute la sortie', true],
+            ['je tiens compte des rafales', true],
+            ['je regarde seulement le ciel au départ', false],
+            ['une fois en mer, je n’écoute plus les bulletins', false],
+          ],
+          explanation: 'Prévision pour toute la durée de la sortie, rafales comprises, et on réécoute les bulletins en mer.',
+        },
+        {
+          prompt: 'Le vent souffle contre le courant :',
+          statements: [
+            ['la mer devient plus dure', true],
+            ['la mer se calme, le courant la lisse', false],
+            ['le courant s’arrête de couler', false],
+            ['les vagues deviennent plus longues et douces', false],
+          ],
+          explanation: 'Vent contre courant : la mer se lève et devient plus dure.',
+        },
       ],
     },
   ],

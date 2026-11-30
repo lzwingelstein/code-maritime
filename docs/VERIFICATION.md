@@ -175,6 +175,15 @@ reste à faire (formulations de l'examen, pièges classiques).
 Non couverts pour l'instant : remorquage et poussage (règle 24), navire échoué (règle 30), navires de moins de 7 m / 12 m,
 feu du pêcheur dont l'engin s'étend à plus de 150 m.
 
+## Questions « comme à l'examen » — toutes les unités
+
+Les questions à 4 affirmations (`exam` des fiches, `balisage/exam-questions.ts`, `navires/exam-questions.ts`) reformulent
+les points déjà vérifiés de chaque unité, plus haut : elles n'ajoutent aucun fait nouveau. Seuls des calculs en découlent
+(6 nœuds pendant 30 min = 3 milles ; 3/12 d'un marnage de 6 m = 1,50 m). Les affirmations fausses sont des erreurs
+classiques (rouge à bâbord en sortant, GPS à la place du compas, force Beaufort lue sur les rafales…). Trois relectures
+ont été faites à l'écriture (contenu, équilibre 1 ou 2 bonnes réponses, longueur des réponses, doublons et
+contradictions) ; la relecture par un moniteur de bateau-école reste à faire.
+
 ## Lexique — sources des définitions
 
 | Terme | Source | Statut |

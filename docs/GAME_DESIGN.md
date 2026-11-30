@@ -69,7 +69,10 @@ Les unités se suivent : la première leçon d'une unité s'ouvre quand la derni
   comme à l’examen. Le verdict marque chaque réponse « ✓ Juste », « ✗ Erreur » ou « Oubliée » (bordure pointillée).
   Progression : une leçon commence par les formes de découverte, puis **finit par 2 ou 3 questions comme à l’examen**
   sur ce qu’elle vient d’apprendre (une question n’apparaît qu’à partir de sa leçon) ; la révision de l’unité en pose
-  davantage (un tiers des tirages), et l’entraînement et l’examen blanc en profitent puisqu’ils tirent de la révision.
+  davantage (environ un tiers des tirages), et l’entraînement et l’examen blanc en profitent puisqu’ils tirent de la révision.
+  **Toutes les unités du programme** en ont (120 questions, au moins une par fiche ; ni les bases du bord ni l’alphabet,
+  hors examen). Environ la moitié n’a **qu’une** bonne réponse, pour qu’on ne prenne pas l’habitude d’en cocher deux,
+  et la bonne réponse n’est pas plus souvent la plus longue.
 - On choisit puis **« Vérifier »** ; le verdict s'affiche dans une bannière en bas (✓/✗ et texte), puis « Continuer ».
   Pas de passage automatique.
 - **Pas de cœurs** : une question ratée revient à la fin sous une autre forme (nouveaux choix), marquée
