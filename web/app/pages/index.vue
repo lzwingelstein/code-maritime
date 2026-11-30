@@ -3,8 +3,10 @@ import { COURSES, findLesson, LESSON_IDS } from '~/courses'
 import { EXAM, EXAM_ID } from '~/courses/exam'
 import { PRACTICE, PRACTICE_ID, weakCards } from '~/courses/practice'
 import { lessonsToReview, unitProgress } from '~/engine/lesson-status'
-import { nextStep } from '~/engine/next'
+import { nextStep, todayPart, WEAK_THRESHOLD, type NextKind } from '~/engine/next'
 import { bestExam, isUnlocked } from '~/engine/progress'
+import { dayKey } from '~/engine/streak'
+import { DEFAULT_PACE } from '~/composables/useReadiness'
 
 const { progress } = useProgress()
 // First launch: ask once when the exam is (skippable). Players with lessons done are never sent there.
@@ -31,28 +33,40 @@ const current = computed(() => LESSON_IDS.findIndex((id, i) => isUnlocked(progre
 
 const seen = computed(() => Object.keys(progress.value.mastery).length)
 const weak = computed(() => weakCards(COURSES, progress.value.mastery, Date.now()).length)
-const next = computed(() => nextStep({ weak: weak.value, seen: seen.value, minCards: PRACTICE.minCards, current: current.value }))
+const best = computed(() => bestExam(progress.value))
+const last = computed(() => progress.value.exams?.[0] ?? null)
+const next = computed(() => nextStep({ weak: weak.value, seen: seen.value, minCards: PRACTICE.minCards, current: current.value, lastExamPassed: last.value?.passed ?? null }))
+// Until today's part of the path is done, the home page shows the single button only: the player follows the route.
+const part = computed(() => todayPart({
+  doneToday: progress.value.history?.[dayKey(new Date())]?.lessons ?? 0,
+  lessonsLeft: ready.value.lessonsLeft,
+  examPerDay: ready.value.exam && ready.value.exam.daysUntil >= 0 ? ready.value.exam.perDay : null,
+  defaultPerDay: DEFAULT_PACE,
+}))
+const lessonsText = (n: number) => `${n} leçon${n > 1 ? 's' : ''}`
 const nextLesson = computed(() => (current.value >= 0 ? findLesson(LESSON_IDS[current.value]!) : null))
 const points = (n: number) => `${n} point${n > 1 ? 's' : ''} faible${n > 1 ? 's' : ''}`
 const reason = computed(() => {
-  if (next.value.main === 'lesson') {
+  if (next.value === 'lesson') {
     return weak.value
       ? `Seulement ${points(weak.value)} pour l’instant : tu peux découvrir la suite.`
       : 'Aucun point faible pour l’instant : tu peux découvrir la suite.'
   }
-  if (current.value < 0) return `Tu as fini le parcours ! Entraîne-toi sur tout le programme${weak.value ? `, surtout tes ${points(weak.value)}` : ''}.`
+  if (next.value === 'exam') return last.value ? 'Dernier examen blanc pas encore réussi : retente-le.' : 'Tu as fini le parcours ! Passe un examen blanc, comme le jour J.'
+  if (current.value < 0 && weak.value < WEAK_THRESHOLD) return `Examen blanc réussi : entretiens tes fiches${weak.value ? `, surtout tes ${points(weak.value)}` : ''}.`
   return `Tu as ${points(weak.value)} : on les consolide avant d’avancer.`
 })
-const link = (k: 'lesson' | 'practice') => `/lecon/${k === 'practice' ? PRACTICE_ID : LESSON_IDS[current.value]}`
-const label = (k: 'lesson' | 'practice') => (k === 'practice'
-  ? (weak.value ? `Retravailler mes ${points(weak.value)}` : `S’entraîner (${PRACTICE.questions} questions)`)
-  : 'Continuer ma révision')
-const sub = computed(() => (next.value.main === 'lesson'
-  ? (nextLesson.value ? `${nextLesson.value.course.title} · ${nextLesson.value.lesson.title}` : '')
-  : `${PRACTICE.questions} questions sur les fiches déjà vues`))
-const altLabel = (k: 'lesson' | 'practice') => (k === 'practice' ? 'Plutôt m’entraîner' : 'Plutôt avancer dans le parcours')
-const best = computed(() => bestExam(progress.value))
-const last = computed(() => progress.value.exams?.[0] ?? null)
+const link = (k: NextKind) => `/lecon/${k === 'practice' ? PRACTICE_ID : k === 'exam' ? EXAM_ID : LESSON_IDS[current.value]}`
+const label = (k: NextKind) => {
+  if (k === 'exam') return 'Passer un examen blanc'
+  if (k === 'practice') return weak.value ? `Retravailler mes ${points(weak.value)}` : `S’entraîner (${PRACTICE.questions} questions)`
+  return 'Continuer ma révision'
+}
+const sub = computed(() => {
+  if (next.value === 'lesson') return nextLesson.value ? `${nextLesson.value.course.title} · ${nextLesson.value.lesson.title}` : ''
+  if (next.value === 'exam') return `${EXAM.questions} questions · ${EXAM.maxErrors} fautes max · ${EXAM.minutes} min`
+  return `${PRACTICE.questions} questions sur les fiches déjà vues`
+})
 
 
 // Path summary: only the unit holding the next lesson is open at first; the player can open or close any.
@@ -103,14 +117,23 @@ const unitCount = (u: (typeof units.value)[number]) => (u.progress.state === 'lo
     </section>
 
     <section class="next" aria-label="Prochaine étape">
-      <NuxtLink :to="link(next.main)" class="go">
-        <span class="go-title display">{{ label(next.main) }}</span>
+      <NuxtLink :to="link(next)" class="go">
+        <span class="go-title display">{{ label(next) }}</span>
         <span class="go-sub">{{ sub }}</span>
       </NuxtLink>
       <p class="reason">{{ reason }}</p>
-      <NuxtLink v-if="next.other" :to="link(next.other)" class="alt">{{ altLabel(next.other) }}</NuxtLink>
     </section>
 
+    <section v-if="!part.complete" class="today" aria-labelledby="today-title">
+      <h2 id="today-title">Aujourd’hui : {{ part.done }} / {{ lessonsText(part.target) }}</h2>
+      <div class="tbar" role="progressbar" :aria-valuenow="part.done" aria-valuemin="0" :aria-valuemax="part.target" aria-labelledby="today-title">
+        <i :style="{ width: `${Math.min(1, part.done / part.target) * 100}%` }" />
+      </div>
+      <p>Suis le bouton : le parcours complet et l’examen blanc s’affichent une fois la partie du jour faite.</p>
+    </section>
+
+    <template v-else>
+    <p v-if="ready.lessonsLeft" class="daydone">✓ Partie du jour faite : continue si tu veux, ou revois une leçon.</p>
     <section class="route" aria-labelledby="route-title">
       <div class="rhead">
         <h2 id="route-title">Ton parcours</h2>
@@ -175,6 +198,7 @@ const unitCount = (u: (typeof units.value)[number]) => (u.progress.state === 'lo
       </div>
       <NuxtLink :to="`/lecon/${EXAM_ID}`" class="pill ghost" aria-label="Passer un examen blanc">Passer</NuxtLink>
     </section>
+    </template>
   </div>
 </template>
 
@@ -207,7 +231,13 @@ const unitCount = (u: (typeof units.value)[number]) => (u.progress.state === 'lo
 .go-title { font-size: 20px; font-weight: 600; }
 .go-sub { font-size: 14px; font-weight: 400; color: var(--on-primary-mute); }
 .reason { margin: 0; padding: 0 4px; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--ink-mute); }
-.next .alt { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: var(--primary); font-size: 15px; font-weight: 600; }
+/* Today's part, shown instead of the path until it is done. */
+.today { margin: 22px 16px 34px; padding: 14px 16px; border: 2px solid var(--line); border-radius: 18px; background: var(--surface); }
+.today h2 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+.tbar { height: 8px; overflow: hidden; border-radius: 4px; background: var(--line); }
+.tbar i { display: block; height: 100%; border-radius: 4px; background: var(--primary); }
+.today p { margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-mute); }
+.daydone { margin: 22px 20px 0; font-size: 14px; font-weight: 600; color: var(--ok-text); }
 /* Path summary: one card per unit, only the open one lists its lessons. */
 .route { margin: 28px 16px 0; }
 .rhead { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px 10px; }

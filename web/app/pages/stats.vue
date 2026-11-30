@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { COURSES } from '~/courses'
 import { PRACTICE_ID } from '~/courses/practice'
-import { EXAM } from '~/courses/exam'
+import { EXAM, EXAM_ID } from '~/courses/exam'
 import { bestExam } from '~/engine/progress'
 import { dayKey } from '~/engine/streak'
 import { accuracy, activity, fragileUnits, mostMissed, totals } from '~/engine/stats'
@@ -82,7 +82,7 @@ const pct = (n: number, total: number) => (total ? n / total * 100 : 0)
           <li class="examday">
             <UiIcon name="clock" /> <b>Examen</b> : {{ examLine }} · <NuxtLink to="/bienvenue?retour=stats" class="edit">Modifier</NuxtLink>
           </li>
-          <li><UiIcon name="cap" /> <b>Le dernier pas</b> : réussir un examen blanc ({{ EXAM.maxErrors }} fautes au plus).<template v-if="best"> Meilleur : {{ best.total - best.errors }}/{{ best.total }} {{ best.passed ? '✓ reçu' : '' }}</template></li>
+          <li><UiIcon name="cap" /> <b>Le dernier pas</b> : réussir un examen blanc ({{ EXAM.maxErrors }} fautes au plus).<template v-if="best"> Meilleur : {{ best.total - best.errors }}/{{ best.total }} {{ best.passed ? '✓ reçu' : '' }}</template> · <NuxtLink :to="`/lecon/${EXAM_ID}`" class="edit">Passer un examen blanc</NuxtLink></li>
         </ul>
       </section>
 

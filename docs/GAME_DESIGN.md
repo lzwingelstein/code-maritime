@@ -11,7 +11,8 @@ Les thèmes de l'examen deviennent des **unités** ; la première est le balisag
 - Une date connue s’affiche en haut à droite de l’accueil (« Examen dans 30 jours ») et la jauge dit le rythme (« environ 3 par jour, puis 10 jours de révisions »).
 
 ## Accueil
-- En haut, une seule action : la jauge **« Prêt pour l’examen »** (pourcentage, leçons restantes et date de fin estimée ; touche → stats), puis **un gros bouton** « Continuer » (nom de la leçon dessous) ou « Retravailler mes points faibles », avec la raison en une ligne et une alternative en lien.
+- En haut, une seule action : la jauge **« Prêt pour l’examen »** (pourcentage, leçons restantes et date de fin estimée ; touche → stats), puis **un seul gros bouton**, choisi par l’appli : « Continuer ma révision » (nom de la leçon dessous), « Retravailler mes points faibles » (dès 5 points faibles), puis, le parcours fini, « Passer un examen blanc » tant que le dernier n’est pas réussi. La raison tient en une ligne ; pas d’alternative en lien.
+- **Partie du jour** : tant que les leçons du jour ne sont pas faites (le rythme calculé pour la date d’examen, sinon 2 par jour), l’accueil n’affiche que ce bouton et une carte « Aujourd’hui : 1 / 2 leçons » : on suit le parcours adapté à sa progression. Une fois la partie du jour faite (« ✓ Partie du jour faite »), ou le parcours fini, le parcours complet et l’examen blanc réapparaissent. L’examen blanc reste aussi accessible depuis les stats.
 - Dessous, **« Ton parcours »** en sommaire : une carte par unité (rond d’état ✓ / numéro / cadenas, titre, barre « 2 / 6 »). Seule l’unité de la prochaine leçon est ouverte au départ ; un toucher ouvre ou ferme les autres. Une unité ouverte liste ses leçons, une par ligne, avec leur état écrit (« ✓ Faite », « ↻ À revoir · erreurs récentes », « Prochaine leçon » avec un bouton « Commencer », « Verrouillée »). Puis l’examen blanc sur une ligne.
 - Ni XP ni objectif du jour à l’écran : ils encombraient sans aider à se préparer (l’XP reste compté dans les données).
 
@@ -100,7 +101,7 @@ Les unités se suivent : la première leçon d'une unité s'ouvre quand la derni
 - Questions tirées **à parts égales de toutes les unités** (leur leçon de révision), jamais deux fois la même.
 - Pas de cœurs ni de question qui revient : chaque erreur compte. On garde la correction après chaque réponse pour apprendre.
 - Résultat : « Reçu » ou « Pas encore », score, erreurs, temps (20 XP comptés si reçu, 10 sinon, non affichés). Les 10 derniers résultats sont gardés ; l'accueil affiche le meilleur et le dernier.
-- Toujours accessible, sous le parcours.
+- Accessible depuis les stats, et sous le parcours une fois la partie du jour faite.
 
 ## Pistes
 - Unités suivantes (issues GitHub) : règles de barre et de route, signaux sonores et de détresse, VHF,
