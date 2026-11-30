@@ -62,7 +62,13 @@ Les unités se suivent : la première leçon d'une unité s'ouvre quand la derni
 - Une **astuce** d'ouverture (moyen mnémotechnique), puis pour chaque marque jamais vue une carte
   **« Nouvelle marque »** suivie d'une première question facile, puis un mélange (8 à 12 questions).
 - Formes de question (balisage) : reconnaître (bouée → nom), retrouver (nom → bouée), naviguer (de quel côté passer),
-  de nuit (feu animé → marque), comprendre (signification → bouée), vrai ou faux.
+  de nuit (feu animé → marque), comprendre (signification → bouée), vrai ou faux, et **comme à l’examen**.
+- **Comme à l’examen** : quatre affirmations écrites à la main, **1 ou 2 justes**, à cocher toutes (« 1 ou 2 bonnes réponses :
+  coche-les toutes »). Juste seulement si toutes les bonnes sont cochées et aucune autre : une réponse incomplète est une faute,
+  comme à l’examen. Le verdict marque chaque réponse « ✓ Juste », « ✗ Erreur » ou « Oubliée » (bordure pointillée).
+  Progression : une leçon commence par les formes de découverte, puis **finit par 2 ou 3 questions comme à l’examen**
+  sur ce qu’elle vient d’apprendre (une question n’apparaît qu’à partir de sa leçon) ; la révision de l’unité en pose
+  davantage (un tiers des tirages), et l’entraînement et l’examen blanc en profitent puisqu’ils tirent de la révision.
 - On choisit puis **« Vérifier »** ; le verdict s'affiche dans une bannière en bas (✓/✗ et texte), puis « Continuer ».
   Pas de passage automatique.
 - **Pas de cœurs** : une question ratée revient à la fin sous une autre forme (nouveaux choix), marquée

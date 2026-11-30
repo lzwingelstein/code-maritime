@@ -1,14 +1,20 @@
 /**
- * Turns a mark and an exercise kind into a question. Six kinds:
+ * Turns a mark and an exercise kind into a question. Seven kinds:
  * identify (mark → name), find (name → mark), side (where to pass), light (night light → mark),
- * meaning (what it means → mark) and truefalse (a statement about the mark).
+ * meaning (what it means → mark), truefalse (a statement about the mark)
+ * and exam (an authored question in the official format: four statements, one or two to tick).
  */
-import type { Random } from '~/engine/random'
+import { shuffle, type Random } from '~/engine/random'
+import { answerKey } from '~/engine/session'
 import { familyPool, options, plain, trueFalse } from '../shared'
 import type { CourseExercise, Generator, Lesson, Visual } from '../types'
+import { EXAM_QUESTIONS } from './exam-questions'
 import { MARK_IDS, MARKS, SIDE_LABELS, type MarkId } from './marks'
 
-export const KINDS = ['identify', 'find', 'side', 'light', 'meaning', 'truefalse'] as const
+export const KINDS = ['identify', 'find', 'side', 'light', 'meaning', 'truefalse', 'exam'] as const
+
+/** Lesson ids in path order (exam-format questions open from their lesson on). */
+export const LESSON_ORDER = ['laterales', 'voyants', 'cardinales', 'feux-cardinaux', 'autres', 'revision']
 export type Kind = typeof KINDS[number]
 
 /** Lessons of this course may show topmarks only. */
@@ -27,6 +33,9 @@ function explain(id: MarkId, kind: string): string {
 
 export function exerciseGenerator(lesson: BalisageLesson): Generator {
   const topOnly = !!lesson.topOnly
+  // Exam-format questions open lesson by lesson; the review (also used by practice and the mock exam) asks them all.
+  const here = LESSON_ORDER.indexOf(lesson.id)
+  const reached = (from: string) => lesson.plan.review || here === -1 || LESSON_ORDER.indexOf(from) <= here
   const pool = (id: MarkId) => lesson.plan.review
     ? familyPool(MARK_IDS, m => MARKS[m].family, id)
     : lesson.plan.cards as MarkId[]
@@ -76,6 +85,19 @@ export function exerciseGenerator(lesson: BalisageLesson): Generator {
         }
       case 'truefalse':
         return trueFalse(id, mark.statements, rng, statement, plain(mark.intro))
+      case 'exam': {
+        const questions = EXAM_QUESTIONS[id]
+        const open = questions.flatMap((q, i) => (reached(q.from) ? [i] : []))
+        const index = statement ?? (open.length ? open[Math.floor(rng() * open.length)]! : undefined)
+        const q = index === undefined ? undefined : questions[index]
+        if (!q) return null
+        const choices = shuffle(q.statements.map(([text], i) => ({ id: `s${i}`, name: text })), rng)
+        return {
+          ...base, kind, heading: 'Comme à l’examen', prompt: q.prompt, visual: q.visual ?? null, layout: 'list',
+          multiple: true, statement: index, choices, explanation: q.explanation,
+          answer: answerKey(q.statements.flatMap(([, truth], i) => (truth ? [`s${i}`] : []))),
+        }
+      }
       default:
         return null
     }

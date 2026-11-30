@@ -7,7 +7,7 @@ import { buildLesson, lessonXp } from '~/engine/builder'
 import { reviewWeight } from '~/engine/mastery'
 import { introduce, recordExam, recordLesson } from '~/engine/progress'
 import { pick, seeded } from '~/engine/random'
-import { advance, check, currentStep, progress as share, select, startSession, type Session } from '~/engine/session'
+import { advance, check, currentStep, keyIds, progress as share, select, startSession, toggle, type Session } from '~/engine/session'
 
 definePageMeta({ layout: false })
 const ready = useReadiness()
@@ -61,9 +61,18 @@ const PRAISE = ['Bien joué !', 'Excellent !', 'Parfait !', 'Bravo, moussaillon 
 
 function choose(id: string) {
   if (s.value.phase !== 'step') return
-  select(s.value, id)
+  if (exercise.value?.multiple) toggle(s.value, id)
+  else select(s.value, id)
   sound.tap()
 }
+
+/** A multiple-answer question answered with right choices only, but not all of them. */
+const incomplete = computed(() => {
+  const v = s.value.verdict
+  if (!v || v.correct || !exercise.value?.multiple) return false
+  const expected = keyIds(v.expected)
+  return keyIds(v.chosen).every(id => expected.includes(id))
+})
 
 function onMain() {
   const session = s.value
@@ -75,7 +84,7 @@ function onMain() {
     }
     else {
       sound.wrong()
-      verdictTitle.value = 'Pas tout à fait…'
+      verdictTitle.value = incomplete.value ? 'Incomplet : il manquait une réponse' : 'Pas tout à fait…'
     }
     return
   }
@@ -122,17 +131,31 @@ function retry() {
   result.value = null
 }
 
-function choiceState(id: string): 'sel' | 'good' | 'bad' | '' {
+function choiceState(id: string): 'sel' | 'good' | 'bad' | 'missed' | '' {
   const v = s.value.verdict
+  if (exercise.value?.multiple) {
+    if (!v) return keyIds(s.value.selected).includes(id) ? 'sel' : ''
+    const right = keyIds(v.expected).includes(id)
+    const ticked = keyIds(v.chosen).includes(id)
+    return right ? (ticked ? 'good' : 'missed') : ticked ? 'bad' : ''
+  }
   if (v) return id === v.expected ? 'good' : id === v.chosen ? 'bad' : ''
   return s.value.selected === id ? 'sel' : ''
 }
+
+const isTicked = (id: string) => keyIds(s.value.selected).includes(id)
+const MULTI_LABEL = { good: '✓ Juste', bad: '✗ Erreur', missed: 'Oubliée', sel: '', '': '' } as const
 
 const detail = computed(() => {
   const v = s.value.verdict
   const e = exercise.value
   if (!v || !e) return ''
   if (v.correct) return e.afterRight ?? ''
+  if (e.multiple) {
+    const right = keyIds(v.expected).map(id => `« ${choiceName(e, id)} »`)
+    const answer = right.length > 1 ? `Bonnes réponses : ${right.join(' et ')}.` : `Bonne réponse : ${right[0]}.`
+    return `${answer} ${e.explanation}${incomplete.value ? ' À l’examen, une réponse incomplète compte comme une faute.' : ''}`
+  }
   const answer = e.kind === 'truefalse' ? `C’était « ${choiceName(e, v.expected)} ».` : `Bonne réponse : ${choiceName(e, v.expected)}.`
   return `${answer} ${e.explanation}`
 })
@@ -235,7 +258,7 @@ const confetti = Array.from({ length: 40 }, (_, i) => ({
         Question {{ Math.min(answered + (s.verdict ? 0 : 1), s.questions) }} / {{ s.questions }} · <UiIcon name="clock" :size="16" /> {{ mmss(elapsed) }} / {{ EXAM.minutes }}:00
       </p>
 
-      <main class="body" :class="{ shake: s.verdict && !s.verdict.correct }">
+      <main class="body" :class="{ shake: s.verdict && !s.verdict.correct, roomy: exercise?.multiple }">
         <!-- Tip -->
         <TipCard v-if="step?.type === 'tip' && tip" :tip="tip" />
 
@@ -247,6 +270,7 @@ const confetti = Array.from({ length: 40 }, (_, i) => ({
           <p v-if="step?.type === 'question' && step.isRetry" class="retry">↻ Tu l’avais ratée : réessaie</p>
           <p class="heading">{{ exercise.heading }}</p>
           <h2 class="prompt"><RichText :text="exercise.prompt" /></h2>
+          <p v-if="exercise.multiple" class="hint">1 ou 2 bonnes réponses : coche-les toutes.</p>
           <div v-if="exercise.visual" class="visual" :class="`v-${exercise.visual.type}${exercise.visual.type === 'mark' && exercise.visual.topOnly ? '-top' : ''}`">
             <CardVisual :key="s.index" :visual="exercise.visual" />
           </div>
@@ -264,6 +288,22 @@ const confetti = Array.from({ length: 40 }, (_, i) => ({
               <button v-for="c in exercise.choices" :key="c.id" type="button" class="chip" :disabled="!!s.verdict || seq.length >= slots.length" @click="addWord(c.id)">{{ c.name }}</button>
             </div>
           </template>
+          <div v-else-if="exercise.multiple" class="choices multi" role="group" aria-label="Réponses à cocher">
+            <button
+              v-for="c in exercise.choices"
+              :key="c.id"
+              type="button"
+              class="choice"
+              :class="choiceState(c.id)"
+              :aria-pressed="isTicked(c.id)"
+              :disabled="!!s.verdict"
+              @click="choose(c.id)"
+            >
+              <span class="box" aria-hidden="true">{{ isTicked(c.id) ? '✓' : '' }}</span>
+              <span class="text">{{ c.name }}</span>
+              <span v-if="MULTI_LABEL[choiceState(c.id)]" class="state">{{ MULTI_LABEL[choiceState(c.id)] }}</span>
+            </button>
+          </div>
           <div v-else :class="['choices', exercise.layout, exercise.choices[0]?.visual ? `pics-${exercise.choices[0].visual.type}` : '', { tops: exercise.choices[0]?.visual?.type === 'mark' && exercise.choices[0].visual.topOnly }]">
             <button
               v-for="(c, i) in exercise.choices"
@@ -314,7 +354,10 @@ const confetti = Array.from({ length: 40 }, (_, i) => ({
 .examline { margin: 0; padding: 0 18px; font-size: 14px; color: var(--ink-mute); }
 
 .body { flex: 1; display: flex; flex-direction: column; padding: 8px 18px 190px; }
+/* Room for the longer verdict of a multiple-answer question, so the last choice can scroll above it. */
+.body.roomy { padding-bottom: 320px; }
 .retry { display: inline-block; margin: 8px 0 0; padding: 3px 10px; border: 2px solid var(--primary); border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--primary); }
+.hint { margin: -6px 0 12px; font-size: 14px; font-weight: 600; color: var(--ink-mute); }
 .heading { margin: 6px 0 4px; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
 .prompt { margin: 0 0 14px; font-size: 21px; font-weight: 700; line-height: 1.25; }
 .visual { display: flex; justify-content: center; margin: 4px 0 16px; }
@@ -353,6 +396,11 @@ const confetti = Array.from({ length: 40 }, (_, i) => ({
 .choice.good { border-color: var(--ok-fill); background: var(--ok-soft); color: var(--ok-text); }
 .choice.bad { border-color: var(--ko-fill); background: var(--ko-soft); color: var(--ko-text); }
 .choice:disabled { cursor: default; }
+.multi .choice { display: flex; align-items: center; gap: 12px; }
+.multi .text { flex: 1; }
+.box { display: grid; flex: none; place-items: center; width: 26px; height: 26px; border: 2px solid currentColor; border-radius: 7px; font-size: 16px; }
+.state { flex: none; font-size: 13px; font-weight: 700; }
+.choice.missed { border-style: dashed; border-color: var(--ok-fill); color: var(--ok-text); }
 .mark { position: absolute; top: 6px; right: 10px; font-size: 18px; }
 
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; border-top: 2px solid var(--line); background: var(--surface); }

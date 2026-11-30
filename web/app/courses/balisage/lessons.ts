@@ -14,7 +14,7 @@ export const COURSE = {
 export const LESSONS: BalisageLesson[] = [
   {
     id: 'laterales', title: 'Marques latérales', icon: icon('port'), firstKind: 'find',
-    plan: { cards: ['port', 'starboard'], count: 8, kinds: ['identify', 'side', 'truefalse', 'find', 'light'], tip: true },
+    plan: { cards: ['port', 'starboard'], count: 8, kinds: ['identify', 'side', 'truefalse', 'find', 'light'], tip: true, closing: { kinds: ['exam'], count: 2 } },
     tip: {
       emoji: '⚓', title: 'Rouge à gauche en rentrant',
       text: 'En Europe (région A), **en rentrant au port** :',
@@ -40,7 +40,7 @@ export const LESSONS: BalisageLesson[] = [
   },
   {
     id: 'cardinales', title: 'Couleurs et passage', icon: icon('west'), firstKind: 'find',
-    plan: { cards: ['north', 'east', 'south', 'west'], count: 10, kinds: ['identify', 'find', 'side', 'side', 'truefalse'], tip: true },
+    plan: { cards: ['north', 'east', 'south', 'west'], count: 10, kinds: ['identify', 'find', 'side', 'side', 'truefalse'], tip: true, closing: { kinds: ['exam'], count: 2 } },
     tip: {
       emoji: '💡', title: 'L’astuce des pointes',
       text: 'Les pointes des cônes montrent **où est le noir**. On passe du côté du nom.',
@@ -54,7 +54,7 @@ export const LESSONS: BalisageLesson[] = [
   },
   {
     id: 'feux-cardinaux', title: 'Feux cardinaux', icon: icon('east'), firstKind: 'find',
-    plan: { cards: ['north', 'east', 'south', 'west'], count: 8, kinds: ['light', 'light', 'truefalse'], tip: true },
+    plan: { cards: ['north', 'east', 'south', 'west'], count: 8, kinds: ['light', 'light', 'truefalse'], tip: true, closing: { kinds: ['exam'], count: 2 } },
     tip: {
       emoji: '🕒', title: 'Pense à une horloge',
       text: 'Feux **blancs**, comptés comme les heures :',
@@ -68,10 +68,10 @@ export const LESSONS: BalisageLesson[] = [
   },
   {
     id: 'autres', title: 'Autres marques', icon: icon('isolated'), firstKind: 'find',
-    plan: { cards: ['isolated', 'safe', 'special'], count: 10, kinds: ['identify', 'find', 'meaning', 'light', 'truefalse'] },
+    plan: { cards: ['isolated', 'safe', 'special'], count: 10, kinds: ['identify', 'find', 'meaning', 'light', 'truefalse'], closing: { kinds: ['exam'], count: 3 } },
   },
   {
     id: 'revision', title: 'Révision', icon: icon('safe'), firstKind: 'find',
-    plan: { cards: MARK_IDS, count: 12, kinds: ['identify', 'find', 'side', 'light', 'meaning', 'truefalse'], review: true },
+    plan: { cards: MARK_IDS, count: 12, kinds: ['exam', 'exam', 'exam', 'identify', 'find', 'side', 'light', 'meaning', 'truefalse'], review: true },
   },
 ]
