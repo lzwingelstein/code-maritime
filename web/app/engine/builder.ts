@@ -14,6 +14,8 @@ export interface LessonPlan {
   tip?: boolean
   /** Review lesson: cards are picked by weight (weak and due ones first). */
   review?: boolean
+  /** Questions that end the lesson (counted in `count`), on different cards when it can; the mix fills in when no card has one. */
+  closing?: { kinds: string[], count: number }
 }
 
 export interface BuildContext<E extends BaseExercise> {
@@ -49,17 +51,36 @@ export function buildLesson<E extends BaseExercise>(plan: LessonPlan, ctx: Build
     last = cardId
   }
 
-  let guard = plan.count * 20
-  while (asked < plan.count && guard-- > 0) {
-    const candidates = plan.cards.length > 1 ? plan.cards.filter(c => c !== last) : plan.cards
-    const cardId = plan.review && ctx.weight
-      ? pickWeighted(candidates, ctx.weight, ctx.rng)
-      : pick(candidates, ctx.rng)
-    if (ask(cardId, plan.kinds)) {
-      asked++
-      last = cardId
+  const next = (cards: string[]): string => {
+    const candidates = cards.length > 1 ? cards.filter(c => c !== last) : cards
+    return plan.review && ctx.weight ? pickWeighted(candidates, ctx.weight, ctx.rng) : pick(candidates, ctx.rng)
+  }
+  const mix = (until: number) => {
+    let guard = plan.count * 20
+    while (asked < until && guard-- > 0) {
+      const cardId = next(plan.cards)
+      if (ask(cardId, plan.kinds)) {
+        asked++
+        last = cardId
+      }
     }
   }
+
+  const closing = plan.closing
+  mix(plan.count - (closing?.count ?? 0))
+  if (closing) {
+    // Only cards that have a closing question, each at most once.
+    let left = plan.cards.filter(c => closing.kinds.some(k => ctx.generate(c, k, ctx.rng)))
+    for (let n = 0; n < closing.count && left.length; n++) {
+      const cardId = next(left)
+      left = left.filter(c => c !== cardId)
+      if (ask(cardId, closing.kinds)) {
+        asked++
+        last = cardId
+      }
+    }
+  }
+  mix(plan.count)
   return steps
 }
 

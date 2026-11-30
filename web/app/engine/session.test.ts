@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { advance, check, progress, select, startSession } from './session'
+import { advance, answerKey, check, keyIds, progress, select, startSession, toggle } from './session'
 import type { BaseExercise, Step } from './types'
 
 const q = (cardId: string, answer = 'a'): Step<BaseExercise> => ({
@@ -126,5 +126,51 @@ describe('session', () => {
     const s = startSession([q('x'), q('y')], { hearts: null, retryWrong: false })
     select(s, 'b'); check(s, regenerate)
     expect(progress(s)).toBe(0.5)
+  })
+})
+
+describe('multiple-answer questions', () => {
+  const multi = (cardId: string, answers: string[]): Step<BaseExercise> => ({
+    type: 'question',
+    isRetry: false,
+    exercise: { cardId, answer: answerKey(answers), multiple: true, choices: ['a', 'b', 'c', 'd'].map(id => ({ id })) },
+  })
+
+  it('the answer key does not depend on the order of the ids', () => {
+    expect(answerKey(['c', 'a'])).toBe(answerKey(['a', 'c']))
+    expect(keyIds(answerKey(['c', 'a']))).toEqual(['a', 'c'])
+    expect(keyIds(null)).toEqual([])
+  })
+
+  it('toggling builds the selection, and an empty selection is no selection', () => {
+    const s = startSession([multi('x', ['a', 'c'])])
+    toggle(s, 'c')
+    toggle(s, 'a')
+    expect(keyIds(s.selected)).toEqual(['a', 'c'])
+    toggle(s, 'a')
+    toggle(s, 'c')
+    expect(s.selected).toBeNull()
+  })
+
+  it('is right only when every right answer and nothing else is ticked', () => {
+    const s = startSession([multi('x', ['a', 'c']), multi('y', ['a', 'c']), multi('z', ['a', 'c'])], { retryWrong: false })
+    toggle(s, 'a')
+    expect(check(s, regenerate).correct).toBe(false)
+    advance(s)
+    toggle(s, 'a'); toggle(s, 'b'); toggle(s, 'c')
+    expect(check(s, regenerate).correct).toBe(false)
+    advance(s)
+    toggle(s, 'c'); toggle(s, 'a')
+    const v = check(s, regenerate)
+    expect(v.correct).toBe(true)
+    expect(keyIds(v.chosen)).toEqual(['a', 'c'])
+    expect(s.errors).toBe(2)
+  })
+
+  it('toggle is only for multiple-answer questions, and select only for the others', () => {
+    const s = startSession([q('x'), multi('y', ['a'])])
+    expect(() => toggle(s, 'a')).toThrow()
+    select(s, 'a'); check(s, regenerate); advance(s)
+    expect(() => select(s, 'a')).toThrow()
   })
 })

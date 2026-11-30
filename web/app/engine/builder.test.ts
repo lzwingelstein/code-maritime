@@ -55,6 +55,32 @@ describe('buildLesson', () => {
     expect(weak).toBeGreaterThan(70)
   })
 
+  it('ends with the closing questions, counted in the lesson', () => {
+    const steps = buildLesson(
+      { cards: ['a', 'b', 'c'], count: 8, kinds: ['k'], closing: { kinds: ['end'], count: 2 } },
+      { rng: seeded(6), isKnown: () => true, generate, firstKind: 'k' },
+    )
+    const kinds = questions<{ kind: string }>(steps).map(e => e.kind)
+    expect(kinds).toEqual(['k', 'k', 'k', 'k', 'k', 'k', 'end', 'end'])
+  })
+
+  it('closing questions are on different cards when it can, and fall back to the mix when no card has one', () => {
+    const only = (cardId: string, kind: string) => (kind === 'end' && cardId !== 'a' ? null : generate(cardId, kind))
+    const steps = buildLesson(
+      { cards: ['a', 'b', 'c'], count: 5, kinds: ['k'], closing: { kinds: ['end'], count: 2 } },
+      { rng: seeded(7), isKnown: () => true, generate: only, firstKind: 'k' },
+    )
+    const asked = questions<{ kind: string, cardId: string }>(steps)
+    expect(asked).toHaveLength(5)
+    expect(asked.filter(e => e.kind === 'end').map(e => e.cardId)).toEqual(['a'])
+
+    const twice = buildLesson(
+      { cards: ['a', 'b'], count: 4, kinds: ['k'], closing: { kinds: ['end'], count: 2 } },
+      { rng: seeded(8), isKnown: () => true, generate, firstKind: 'k' },
+    )
+    expect(new Set(questions<BaseExercise>(twice).slice(-2).map(e => e.cardId)).size).toBe(2)
+  })
+
   it('is deterministic for a given seed', () => {
     const plan = { cards: ['a', 'b', 'c'], count: 8, kinds: ['k', 'l'] }
     const ctx = { isKnown: () => true, generate, firstKind: 'k' }
