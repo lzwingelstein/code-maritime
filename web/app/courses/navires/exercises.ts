@@ -1,14 +1,19 @@
 /**
- * Ship exercises. Seven kinds:
+ * Ship exercises. Eight kinds:
  * identify (night lights → vessel), find (vessel → night scene), aspect (from which side do I see it),
- * truefalse, dayshape (day shapes → vessel), dayfind (vessel → day shapes) and meaning (vessel → what its status means).
+ * truefalse, dayshape (day shapes → vessel), dayfind (vessel → day shapes), meaning (vessel → what its status means)
+ * and exam (an authored question in the official format: four statements, one or two to tick).
  */
 import { pick, type Random } from '~/engine/random'
-import { familyPool, options, plain, trueFalse } from '../shared'
+import { examExercise, familyPool, options, plain, reachedIn, trueFalse } from '../shared'
 import type { CourseExercise, Generator, Lesson, Visual } from '../types'
+import { EXAM_QUESTIONS } from './exam-questions'
 import { ASPECT_LABELS, ASPECTS, VESSEL_IDS, VESSELS, type Aspect, type VesselId } from './vessels'
 
-export const KINDS = ['identify', 'find', 'aspect', 'truefalse', 'dayshape', 'dayfind', 'meaning'] as const
+export const KINDS = ['identify', 'find', 'aspect', 'truefalse', 'dayshape', 'dayfind', 'meaning', 'exam'] as const
+
+/** Lesson ids in path order (exam-format questions open from their lesson on). */
+export const LESSON_ORDER = ['navire-moteur', 'voilier', 'peche-pilote', 'navires-genes', 'marques-jour', 'revision-navires']
 
 /** Vessels whose status is a word to learn, all compared together in « meaning » questions. */
 const MEANING_VESSELS = VESSEL_IDS.filter(v => VESSELS[v].meaning)
@@ -41,6 +46,7 @@ export function exerciseGenerator(lesson: Lesson): Generator {
     ? familyPool(VESSEL_IDS, v => (VESSELS[v].shapes ? 'day' : 'night'), id)
     : cards
   const nightPool = (id: VesselId) => basePool(id).filter(v => VESSELS[v].night)
+  const reached = reachedIn(LESSON_ORDER, lesson)
   const dayPool = (id: VesselId) => basePool(id).filter(v => VESSELS[v].shapes && (v === id || !sameShapes(v, id)))
 
   return (cardId: string, kind: string, rng: Random, statement?: number): CourseExercise | null => {
@@ -96,6 +102,8 @@ export function exerciseGenerator(lesson: Lesson): Generator {
         }
       case 'truefalse':
         return trueFalse(id, v.statements, rng, statement, plain(v.intro))
+      case 'exam':
+        return examExercise(id, EXAM_QUESTIONS[id], rng, statement, reached)
       default:
         return null
     }
