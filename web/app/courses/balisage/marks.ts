@@ -124,8 +124,8 @@ export const MARKS: Record<MarkId, Mark> = {
     intro: 'Noire avec une bande **rouge**. Voyant : **2 sphères noires**. Petit danger isolé : on peut passer tout autour, à bonne distance.',
     statements: [
       ['On peut passer de tous les côtés d’un danger isolé, à bonne distance.', true],
-      ['Son voyant est fait de deux sphères rouges.', false],
-      ['Son feu fait 2 éclats blancs groupés.', true],
+      ['Le voyant d’un danger isolé est fait de deux sphères rouges.', false],
+      ['Le feu d’un danger isolé fait 2 éclats blancs groupés.', true],
     ],
   },
   safe: {
@@ -136,8 +136,8 @@ export const MARKS: Record<MarkId, Mark> = {
     intro: 'Bandes **verticales** rouges et blanches. Voyant : **1 sphère rouge**. Eaux sûres tout autour : milieu de chenal, arrivée vers la côte.',
     statements: [
       ['Une marque d’eaux saines a des bandes verticales rouges et blanches.', true],
-      ['Elle signale un danger à éviter.', false],
-      ['Son voyant est une sphère rouge.', true],
+      ['Une marque d’eaux saines signale un danger à éviter.', false],
+      ['Le voyant d’une marque d’eaux saines est une sphère rouge.', true],
     ],
   },
   special: {
@@ -149,7 +149,7 @@ export const MARKS: Record<MarkId, Mark> = {
     statements: [
       ['Le feu d’une marque spéciale est jaune.', true],
       ['Une marque spéciale indique le chenal principal.', false],
-      ['Son voyant est un X jaune.', true],
+      ['Le voyant d’une marque spéciale est un X jaune.', true],
     ],
   },
 }

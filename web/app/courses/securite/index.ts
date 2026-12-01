@@ -80,9 +80,9 @@ export const securite = quizCourse({
           prompt: 'Le dispositif lumineux obligatoire :',
           statements: [
             ['est étanche', true],
-            ['tient au moins 6 heures', true],
+            ['a une autonomie d’au moins 6 heures', true],
             ['n’est exigé qu’au-delà de 2 milles', false],
-            ['doit être rechargeable par USB', false],
+            ['se recharge par USB', false],
           ],
           explanation: 'Lampe étanche d’au moins 6 h, pour le bord ou une par personne portée ou fixée au gilet.',
         },
@@ -153,9 +153,9 @@ export const securite = quizCourse({
         {
           prompt: 'Je passe de l’armement basique à l’armement côtier. J’ajoute :',
           statements: [
-            ['trois feux rouges à main', true],
+            ['trois feux rouges à main, pour signaler une détresse', true],
             ['une bouée de sauvetage', true],
-            ['un GPS à la place du compas', false],
+            ['un GPS sans compas', false],
             ['une carte routière de la région', false],
           ],
           explanation: 'Côtier : bouée, 3 feux rouges à main, compas magnétique étanche, cartes marines officielles, RIPAM et document balisage.',
@@ -177,7 +177,7 @@ export const securite = quizCourse({
       intro: 'Si quelqu’un tombe à l’eau : **crier « un homme à la mer »**, **lancer la bouée**, **désigner quelqu’un qui ne le quitte pas des yeux** et le montre du bras, **éloigner l’hélice** de la personne (débrayer), noter la position (touche MOB du GPS) et **alerter les secours** si besoin : **VHF canal 16** en priorité en mer, ou le **196** au téléphone (CROSS).',
       questions: [
         { prompt: 'Quelqu’un tombe à l’eau. Le premier réflexe est de…', answer: 'Crier « un homme à la mer » et lancer la bouée', wrong: ['Plonger tout de suite pour le chercher', 'Accélérer pour faire demi-tour', 'Appeler sa famille'] },
-        { prompt: 'Pendant la manœuvre de récupération, une personne à bord…', answer: 'Ne quitte pas des yeux la victime et la montre du bras', wrong: ['Prépare le mouillage', 'Range le pont', 'Va chercher les papiers du bateau'] },
+        { prompt: 'Pendant la manœuvre pour récupérer une personne tombée à l’eau, un équipier…', answer: 'Ne quitte pas des yeux la victime et la montre du bras', wrong: ['Prépare le mouillage', 'Range le pont', 'Va chercher les papiers du bateau'] },
         { prompt: 'Depuis un téléphone, le numéro d’urgence en mer est le…', answer: '196', wrong: ['15', '17', '115'] },
       ],
       statements: [

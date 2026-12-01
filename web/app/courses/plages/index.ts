@@ -36,8 +36,8 @@ export const plages = quizCourse({
           prompt: 'Je longe la plage à 200 m du rivage, sans bouée jaune en vue :',
           statements: [
             ['je navigue à 5 nœuds au plus', true],
-            ['je suis dans la bande des 300 m', true],
-            ['je peux dépasser 5 nœuds, faute de bouées pour la marquer', false],
+            ['je suis dans la bande des 300 m, comptée depuis le rivage', true],
+            ['je peux dépasser 5 nœuds, faute de bouées', false],
             ['la limite ne vaut que pour les scooters des mers', false],
           ],
           explanation: 'La bande des 300 m se compte depuis le rivage, bouées ou pas : 5 nœuds au plus.',
@@ -71,9 +71,9 @@ export const plages = quizCourse({
           prompt: 'Je pilote un scooter des mers. Des bouées sphériques jaunes très rapprochées entourent une zone près de la plage :',
           statements: [
             ['c’est une zone réservée à la baignade', true],
-            ['je n’ai pas le droit d’y entrer', true],
+            ['je n’ai pas le droit d’y entrer, même au ralenti', true],
             ['je peux la traverser si je reste à 5 nœuds', false],
-            ['c’est un chenal traversier pour rejoindre la plage', false],
+            ['c’est un chenal traversier', false],
           ],
           explanation: 'Bouées jaunes très rapprochées : zone réservée à la baignade, interdite à tous les engins à moteur.',
         },
@@ -189,17 +189,17 @@ export const plages = quizCourse({
       ],
       statements: [
         ['Une bouée d’épave d’urgence a des bandes verticales bleues et jaunes.', true],
-        ['Son voyant est un X jaune, comme une marque spéciale.', false],
+        ['Le voyant d’une bouée d’épave d’urgence est un X jaune, comme une marque spéciale.', false],
       ],
       exam: [
         {
           prompt: 'Cette bouée à bandes verticales bleues et jaunes :',
           visual: mark('wreck'),
           statements: [
-            ['balise une épave récente', true],
+            ['signale une épave récente, en attendant le balisage définitif', true],
             ['a un feu bleu et jaune alternatif', true],
             ['a pour voyant un X jaune, comme une marque spéciale', false],
-            ['est le balisage définitif de l’épave', false],
+            ['est un balisage définitif', false],
           ],
           explanation: 'Bouée d’épave d’urgence : voyant en croix jaune droite, feu bleu et jaune, en attendant le balisage définitif.',
         },

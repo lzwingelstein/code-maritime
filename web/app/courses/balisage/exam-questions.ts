@@ -71,7 +71,7 @@ export const EXAM_QUESTIONS: Record<MarkId, ExamQuestion[]> = {
       visual: mark('south'),
       statements: [
         ['est une cardinale Sud', true],
-        ['se passe par le sud', true],
+        ['se passe par le sud, là où sont les eaux saines', true],
         ['se passe par le nord, côté noir', false],
         ['signale un danger situé au sud de la marque', false],
       ],
@@ -108,7 +108,7 @@ export const EXAM_QUESTIONS: Record<MarkId, ExamQuestion[]> = {
       visual: mark('west'),
       statements: [
         ['est une cardinale Ouest', true],
-        ['a ses eaux saines à l’ouest', true],
+        ['a ses eaux saines à l’ouest : on passe à l’ouest d’elle', true],
         ['signale un danger situé à l’ouest de la marque', false],
         ['se laisse à tribord en rentrant au port', false],
       ],
@@ -133,7 +133,7 @@ export const EXAM_QUESTIONS: Record<MarkId, ExamQuestion[]> = {
       prompt: 'De nuit, je vois ce feu blanc à 2 éclats groupés. Je peux dire :',
       visual: light('isolated'),
       statements: [
-        ['c’est un danger isolé', true],
+        ['c’est un danger isolé, à contourner à bonne distance', true],
         ['c’est une marque d’eaux saines, à longer', false],
         ['c’est une cardinale Est, à 3 scintillements', false],
         ['je peux passer tout contre elle', false],

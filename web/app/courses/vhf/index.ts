@@ -32,7 +32,7 @@ export const vhf = quizCourse({
           prompt: 'Le canal 16 :',
           statements: [
             ['sert aux appels et à la détresse', true],
-            ['est veillé par les CROSS', true],
+            ['est veillé en permanence par les CROSS', true],
             ['sert aux longues conversations entre amis', false],
             ['est réservé aux capitaineries des ports', false],
           ],
@@ -125,7 +125,7 @@ export const vhf = quizCourse({
         {
           prompt: 'Mon numéro MMSI :',
           statements: [
-            ['compte 9 chiffres', true],
+            ['compte 9 chiffres et identifie mon bateau', true],
             ['compte 6 chiffres, comme un code postal', false],
             ['commence par 33, comme le téléphone', false],
             ['change à chaque sortie en mer', false],
@@ -184,7 +184,7 @@ export const vhf = quizCourse({
         {
           prompt: 'Je lance un MAYDAY pour :',
           statements: [
-            ['un danger grave et imminent', true],
+            ['un danger grave et imminent qui demande une aide immédiate', true],
             ['une simple panne près du port, par beau temps', false],
             ['signaler un conteneur à la dérive', false],
             ['demander la météo du lendemain', false],

@@ -52,7 +52,7 @@ export const barre = quizCourse({
       questions: [
         { prompt: WHO, visual: scene('power', 'power', 300, 90), ...who('L’autre navire') },
         { prompt: 'Que dois-je faire ?', visual: scene('power', 'power', 300, 90), answer: 'Garder mon cap et ma vitesse', wrong: ['Venir sur bâbord', 'M’arrêter', 'Venir tout de suite sur tribord'] },
-        { prompt: 'Il ne manœuvre pas et le risque d’abordage grandit. Je…', visual: scene('power', 'power', 320, 110), answer: 'Manœuvre seul, sans venir sur bâbord', wrong: ['Garde mon cap jusqu’au bout', 'Viens sur bâbord, vers lui'] },
+        { prompt: 'Il arrive sur ma gauche, ne manœuvre pas, et le risque d’abordage grandit. Je…', visual: scene('power', 'power', 320, 110), answer: 'Manœuvre seul, sans venir sur bâbord', wrong: ['Garde mon cap jusqu’au bout', 'Viens sur bâbord, vers lui'] },
         { prompt: '« Garder son cap », c’est…', answer: 'Garder la même direction', wrong: ['Garder la même vitesse', 'S’arrêter', 'Rester près de la côte'] },
       ],
       statements: [
@@ -99,7 +99,7 @@ export const barre = quizCourse({
         {
           prompt: 'Je dois m’écarter d’un autre navire. Ma manœuvre doit être :',
           statements: [
-            ['faite tôt', true],
+            ['faite tôt, pour passer largement', true],
             ['franche, pour que l’autre la voie', true],
             ['faite au dernier moment', false],
             ['faite par petites touches pour ne pas le gêner', false],
@@ -176,7 +176,7 @@ export const barre = quizCourse({
           prompt: 'Je suis à moteur. Ce navire en pêche arrive sur ma gauche :',
           visual: scene('power', 'fishing', 320, 100),
           statements: [
-            ['je dois m’écarter', true],
+            ['je dois m’écarter de lui, même s’il vient de ma gauche', true],
             ['il doit s’écarter, il vient de ma gauche', false],
             ['je garde mon cap et ma vitesse', false],
             ['le plus petit des deux s’écarte', false],
@@ -254,7 +254,7 @@ export const barre = quizCourse({
           prompt: 'Deux voiliers, même bord de vent : je suis plus près du vent que lui.',
           visual: scene('sail', 'sail', 70, 340, { wind: 270 }),
           statements: [
-            ['Je dois m’écarter.', true],
+            ['Je dois m’écarter, car je suis au vent de lui.', true],
             ['Il doit s’écarter, il est sous le vent.', false],
             ['Le plus grand des deux s’écarte.', false],
             ['Celui qui vient de droite est privilégié.', false],
@@ -303,7 +303,7 @@ export const barre = quizCourse({
         {
           prompt: 'Je dois traverser un dispositif de séparation du trafic :',
           statements: [
-            ['je le coupe à peu près perpendiculairement', true],
+            ['je le coupe à peu près perpendiculairement au trafic', true],
             ['je le traverse en suivant la ligne de séparation', false],
             ['je le traverse en biais, dans le sens du courant', false],
             ['je peux le remonter à contre-sens s’il est vide', false],

@@ -144,7 +144,7 @@ export const signaux = quizCourse({
         {
           prompt: 'En chenal, j’approche d’un coude qui cache la vue :',
           statements: [
-            ['j’émets 1 son prolongé', true],
+            ['j’émets 1 son prolongé, de 4 à 6 secondes', true],
             ['un navire caché derrière me répond pareil', true],
             ['j’émets 3 sons brefs pour prévenir les autres', false],
             ['je ralentis sans émettre de signal sonore', false],
@@ -188,7 +188,7 @@ export const signaux = quizCourse({
         {
           prompt: 'Dans la brume, mon bateau à moteur avance. J’émets :',
           statements: [
-            ['1 son prolongé, toutes les 2 min au plus', true],
+            ['1 son prolongé, toutes les 2 min au plus, de jour comme de nuit', true],
             ['2 sons prolongés, toutes les 2 min au plus', false],
             ['1 prolongé et 2 brefs, toutes les 2 min au plus', false],
             ['rien de jour : ces signaux ne servent que la nuit', false],
@@ -231,8 +231,8 @@ export const signaux = quizCourse({
         {
           prompt: 'Dans la brume, j’entends 1 prolongé suivi de 2 brefs. Ce peut être :',
           statements: [
-            ['un voilier', true],
-            ['un navire en pêche', true],
+            ['un voilier sous voiles', true],
+            ['un navire occupé à pêcher', true],
             ['un navire à moteur qui avance', false],
             ['un navire au mouillage', false],
           ],
@@ -284,7 +284,7 @@ export const signaux = quizCourse({
         {
           prompt: 'De nuit, je veux signaler une détresse :',
           statements: [
-            ['je tire une fusée à parachute rouge', true],
+            ['je tire une fusée rouge, à parachute ou à main', true],
             ['je tire une fusée verte, bien visible la nuit', false],
             ['j’allume mon feu de mouillage et j’attends', false],
             ['j’émets 3 sons brefs à la corne de brume', false],
@@ -337,7 +337,7 @@ export const signaux = quizCourse({
           statements: [
             ['signalent un danger grave', true],
             ['imposent de s’arrêter ou de suivre les ordres', true],
-            ['laissent entrer les petits bateaux seulement', false],
+            ['laissent entrer les bateaux de moins de 20 m', false],
             ['annoncent un trafic à sens unique dans le chenal', false],
           ],
           explanation: '3 feux rouges à éclats, le seul signal à éclats : danger grave, tout le monde s’arrête ou suit les instructions.',
@@ -399,7 +399,7 @@ export const signaux = quizCourse({
           prompt: 'À l’entrée du port, ces feux :',
           visual: port(['green', 'white', 'green']),
           statements: [
-            ['je n’entre que sur instruction', true],
+            ['je n’entre que sur instruction, souvent demandée par VHF', true],
             ['j’entre librement, trafic à double sens', false],
             ['le port est fermé pour la journée', false],
             ['un danger grave impose de s’arrêter', false],
