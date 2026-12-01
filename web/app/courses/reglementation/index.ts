@@ -77,8 +77,8 @@ export const reglementation = quizCourse({
       id: 'skipper', name: 'Le chef de bord', visual: picto('captain', 'reglementation'),
       intro: 'Le **chef de bord** est **responsable** du bateau et des **personnes à bord** : il prépare la sortie (météo, carburant, matériel), fait respecter les règles et choisit l’**abri** selon le bateau et les conditions. Sa responsabilité peut être **civile et pénale**.',
       questions: [
-        { prompt: 'Qui est responsable de la sécurité des personnes à bord ?', answer: 'Le chef de bord', wrong: ['Le propriétaire, même absent', 'Chaque passager pour lui-même', 'Le port de départ'] },
-        { prompt: 'Avant de partir, le chef de bord vérifie notamment…', answer: 'La météo, le carburant et le matériel', wrong: ['Seulement le carburant', 'Seulement la marée', 'Rien, c’est au loueur'] },
+        { prompt: 'Qui est responsable de la sécurité des personnes à bord ?', answer: 'Le chef de bord', wrong: ['Le propriétaire, même absent', 'Chaque passager pour lui-même', 'Le loueur du bateau'] },
+        { prompt: 'Avant de partir, le chef de bord vérifie notamment…', answer: 'La météo, le carburant et le matériel', wrong: ['Le carburant, sans regarder la météo', 'La marée, le loueur s’occupe du reste', 'Les papiers, le reste est au loueur'] },
       ],
       statements: [
         ['Le chef de bord peut voir sa responsabilité pénale engagée.', true],
@@ -136,7 +136,7 @@ export const reglementation = quizCourse({
       id: 'fuel', name: 'Autonomie en carburant', visual: picto('fuel', 'reglementation'),
       intro: 'On part **toujours avec le plein** et on garde une **marge de sécurité**. Règle pratique : **un tiers** du carburant pour l’aller, **un tiers** pour le retour, **un tiers** en réserve. Le vent, la mer et la vitesse augmentent la consommation.',
       questions: [
-        { prompt: 'Selon la règle pratique du tiers, quelle part garder en réserve ?', answer: 'Un tiers', wrong: ['Un quart', 'La moitié', 'Rien si la mer est calme'] },
+        { prompt: 'Selon la règle pratique, quelle part du carburant garder en réserve ?', answer: 'Un tiers', wrong: ['Un quart', 'La moitié', 'Un dixième'] },
         { prompt: 'Avant une sortie, côté carburant, je…', answer: 'Pars avec le plein et une marge de sécurité', wrong: ['Prends juste de quoi faire l’aller', 'Compte sur une station en mer'] },
       ],
       statements: [
@@ -161,7 +161,7 @@ export const reglementation = quizCourse({
       intro: 'Depuis le **5 juin 2026**, conduire un bateau de plaisance à moteur en **état d’ivresse manifeste** est une **contravention**, comme le **défaut de maîtrise** : on doit **adapter sa vitesse et sa conduite** aux circonstances (croisement, zone fréquentée, visibilité, météo). Il n’y a **pas de taux d’alcool chiffré** comme sur la route : l’agent juge sur des **signes observables**.',
       questions: [
         { prompt: 'Depuis juin 2026, piloter un bateau à moteur en état d’ivresse manifeste…', answer: 'Est une infraction sanctionnée', wrong: ['Est autorisé hors des ports', 'N’est sanctionné qu’en cas d’accident'] },
-        { prompt: 'Le « défaut de maîtrise » sanctionne le pilote qui…', answer: 'N’adapte pas sa vitesse et sa conduite aux circonstances', wrong: ['Dépasse 20 nœuds', 'Navigue de nuit', 'N’a pas de VHF'] },
+        { prompt: 'Le « défaut de maîtrise » sanctionne le pilote qui…', answer: 'N’adapte pas sa vitesse et sa conduite aux circonstances', wrong: ['Dépasse 20 nœuds, même loin des côtes', 'Navigue de nuit avec le permis côtier', 'N’a pas de VHF à bord en zone côtière'] },
       ],
       statements: [
         ['Le pilote doit adapter sa vitesse à la visibilité et au trafic.', true],
@@ -208,8 +208,8 @@ export const reglementation = quizCourse({
       id: 'towing', name: 'Ski nautique et engins tractés', visual: picto('tow', 'reglementation'),
       intro: 'Pour tracter un skieur, une bouée ou un wakeboard : **2 personnes d’au moins 16 ans** à bord, **l’une conduit**, **l’autre surveille** les personnes tractées. Elles portent un **gilet de couleur vive**, et le bateau doit pouvoir **les embarquer toutes** en plus de l’équipage.',
       questions: [
-        { prompt: 'Combien de personnes faut-il au minimum à bord du bateau tracteur ?', answer: '2 : un pilote et un observateur', wrong: ['1 seul pilote', '3 personnes', 'Aucune règle'] },
-        { prompt: 'Quand on tracte un skieur ou une bouée, le rôle de la deuxième personne à bord est de…', answer: 'Surveiller en permanence les personnes tractées', wrong: ['Prendre des photos', 'Préparer le mouillage', 'Conduire à tour de rôle'] },
+        { prompt: 'Combien de personnes faut-il au minimum à bord du bateau tracteur ?', answer: '2 : un pilote et un observateur', wrong: ['1 : le pilote, avec un rétroviseur', '3 : un pilote et deux observateurs', '2 : deux pilotes qui se relaient'] },
+        { prompt: 'Quand on tracte un skieur ou une bouée, le rôle de la deuxième personne à bord est de…', answer: 'Surveiller en permanence les personnes tractées', wrong: ['Surveiller la route devant le bateau', 'Préparer le mouillage pour la pause', 'Conduire à tour de rôle avec le pilote'] },
       ],
       statements: [
         ['Les personnes tractées portent un gilet de couleur vive.', true],

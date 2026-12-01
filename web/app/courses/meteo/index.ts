@@ -148,8 +148,8 @@ export const meteo = quizCourse({
       intro: 'Le **bulletin côte** de **Météo-France** couvre jusqu’à **20 milles**. Il est diffusé par les **CROSS** en **VHF** à heures fixes (annoncé sur le **canal 16**, puis lu sur un canal de travail), affiché dans les **capitaineries**, et disponible sur le **site et l’appli Météo-France**.',
       questions: [
         { prompt: 'Qui diffuse les bulletins météo côtiers à la VHF ?', answer: 'Les CROSS', wrong: ['La SNSM', 'Les capitaineries uniquement', 'Les douanes'] },
-        { prompt: 'Le bulletin météo est annoncé à la VHF sur le canal…', answer: '16, puis lu sur un canal de travail', wrong: ['70 uniquement', '9 uniquement', '72'] },
-        { prompt: 'Le bulletin « côte » de Météo-France couvre jusqu’à…', answer: '20 milles de la côte', wrong: ['2 milles', '6 milles', '60 milles'] },
+        { prompt: 'Le bulletin météo est annoncé à la VHF sur le canal…', answer: '16, puis lu sur un canal de travail', wrong: ['70, puis lu sur le 16', '16, et lu en entier sur le 16', '72, puis lu sur le 16'] },
+        { prompt: 'Le bulletin « côte » de Météo-France couvre jusqu’à…', answer: '20 milles', wrong: ['2 milles', '6 milles', '60 milles'] },
       ],
       statements: [
         ['Les capitaineries affichent les prévisions de météo marine.', true],
@@ -193,7 +193,7 @@ export const meteo = quizCourse({
       id: 'decision', name: 'Décider de sortir', visual: picto('question', 'meteo'),
       intro: 'Avant de partir, on regarde la **prévision** pour **toute la durée** de la sortie, pas seulement l’instant. On tient compte des **rafales** et du **vent contre le courant** qui lève la mer. En mer, on **réécoute les bulletins**. Près des côtes l’été, la **brise thermique** souffle de la mer vers la terre l’après-midi.',
       questions: [
-        { prompt: 'Pour décider de sortir, je regarde la météo…', answer: 'Pour toute la durée de la sortie', wrong: ['Seulement au moment du départ', 'De la veille', 'Seulement si le ciel est gris'] },
+        { prompt: 'Pour décider de sortir, je regarde la météo…', answer: 'Pour toute la durée de la sortie', wrong: ['Au moment du départ', 'De la veille au soir', 'Si le ciel est gris'] },
         { prompt: 'L’été, l’après-midi, la brise thermique souffle généralement…', answer: 'De la mer vers la terre', wrong: ['De la terre vers la mer', 'Parallèlement à la côte'] },
         { prompt: 'Le vent est annoncé force 4 avec des rafales à 30 nœuds. Je…', answer: 'Tiens compte des rafales pour décider', wrong: ['Ne regarde que le vent moyen', 'Ignore les rafales, elles sont courtes'] },
       ],

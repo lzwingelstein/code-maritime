@@ -21,7 +21,7 @@ export const vhf = quizCourse({
       intro: 'Le **canal 16** est le canal d’**appel**, de **détresse**, d’**urgence** et de **sécurité** : tout le monde l’écoute, les CROSS aussi. On y fait des appels **courts**, puis on **dégage** sur un canal de travail.',
       questions: [
         { prompt: 'Quel canal VHF est celui de la détresse et de l’appel ?', answer: '16', wrong: ['9', '70', '72'] },
-        { prompt: 'Après avoir appelé un ami sur le 16, je…', answer: 'Lui propose de passer sur un canal de travail', wrong: ['Continue la conversation sur le 16', 'Coupe ma VHF'] },
+        { prompt: 'Après avoir appelé un ami sur le 16, je…', answer: 'Lui propose de passer sur un canal de travail', wrong: ['Continue la conversation sur le 16, en restant bref', 'Lui propose de passer sur le canal 70'] },
       ],
       statements: [
         ['Le canal 16 doit être réservé aux appels et à la sécurité.', true],
@@ -56,7 +56,7 @@ export const vhf = quizCourse({
       questions: [
         { prompt: 'Lequel de ces canaux sert aux échanges entre navires ?', answer: '72', wrong: ['16', '70', '9'] },
         { prompt: 'Pour joindre la capitainerie d’un port de plaisance, on utilise le plus souvent le canal…', answer: '9', wrong: ['16', '70', '77'] },
-        { prompt: 'Quelle liste contient uniquement des canaux navire à navire ?', answer: '6, 8, 72, 77', wrong: ['9, 16, 70', '6, 16, 70', '8, 9, 12'] },
+        { prompt: 'Quelle liste contient uniquement des canaux navire à navire ?', answer: '6, 8, 72, 77', wrong: ['9, 16, 70, 72', '6, 16, 70, 77', '8, 9, 12, 16'] },
       ],
       statements: [
         ['Les canaux 6, 8, 72 et 77 sont des canaux navire à navire.', true],
@@ -79,8 +79,8 @@ export const vhf = quizCourse({
       id: 'licence-vhf', name: 'Qui peut utiliser une VHF ?', visual: picto('idcard', 'vhf'),
       intro: 'Dans les **eaux territoriales françaises**, le **permis plaisance** suffit pour utiliser **toute VHF** (fixe, portable, avec ou sans ASN). Une **portable sans ASN de 6 W au plus** ne demande aucune qualification. **Hors des eaux françaises**, il faut le **CRR** (certificat restreint de radiotéléphoniste).',
       questions: [
-        { prompt: 'Avec mon permis côtier, puis-je utiliser une VHF fixe dans les eaux françaises ?', answer: 'Oui, le permis suffit', wrong: ['Non, il faut le CRR', 'Seulement une portable', 'Seulement en cas de détresse'] },
-        { prompt: 'Hors des eaux territoriales françaises, pour utiliser une VHF, il faut…', answer: 'Le CRR', wrong: ['Rien de plus que le permis côtier', 'Une licence de pêche'] },
+        { prompt: 'Avec mon permis côtier, puis-je utiliser une VHF fixe dans les eaux françaises ?', answer: 'Oui, le permis suffit', wrong: ['Non, il faut le CRR', 'Non, il faut le permis hauturier', 'Non, sauf en cas de détresse'] },
+        { prompt: 'Hors des eaux territoriales françaises, pour utiliser une VHF, il faut…', answer: 'Le CRR', wrong: ['Le permis côtier suffit', 'Une simple déclaration au port'] },
       ],
       statements: [
         ['Le permis plaisance permet d’utiliser une VHF dans les eaux territoriales françaises.', true],
@@ -105,7 +105,7 @@ export const vhf = quizCourse({
       questions: [
         { prompt: 'Sur quel canal passe l’alerte numérique ASN ?', answer: '70', wrong: ['16', '9', '6'] },
         { prompt: 'Combien de chiffres compte un numéro MMSI ?', answer: '9', wrong: ['6', '10', '12'] },
-        { prompt: 'Après une alerte ASN de détresse, je…', answer: 'Donne mon message MAYDAY en phonie sur le 16', wrong: ['Éteins la VHF pour économiser la batterie', 'Attends sans rien dire', 'Appelle sur le 72'] },
+        { prompt: 'Après une alerte ASN de détresse, je…', answer: 'Donne mon message MAYDAY en phonie sur le 16', wrong: ['Éteins la VHF pour économiser la batterie', 'Attends en silence que le CROSS rappelle', 'Donne mon message MAYDAY sur le 70'] },
       ],
       statements: [
         ['Le MMSI identifie le bateau lors d’une alerte ASN.', true],
@@ -245,9 +245,9 @@ export const vhf = quizCourse({
       id: 'english', name: 'Anglais de base', visual: picto('english', 'vhf'),
       intro: 'Quelques mots à connaître : **Over** = « à vous » (j’attends la réponse), **Out** = « terminé », **Say again** = « répétez », **Roger** = « reçu », **Mayday relay** = relais d’un message de détresse.',
       questions: [
-        { prompt: 'À la VHF, « Over » signifie…', answer: 'À vous, j’attends votre réponse', wrong: ['Terminé, je coupe', 'Répétez', 'Reçu'] },
-        { prompt: 'Je n’ai pas compris le message. Je dis…', answer: 'Say again', wrong: ['Over', 'Out', 'Roger'] },
-        { prompt: '« Out » signifie…', answer: 'Terminé, fin de la communication', wrong: ['À vous', 'Reçu', 'Urgence'] },
+        { prompt: 'À la VHF, « Over » signifie…', answer: 'À vous, j’attends votre réponse', wrong: ['Terminé, je coupe la communication', 'Répétez votre dernier message', 'Reçu, j’ai bien compris'] },
+        { prompt: 'Je n’ai pas compris le message. Je dis…', answer: 'Say again', wrong: ['Roger', 'Stand by', 'Over and out'] },
+        { prompt: '« Out » signifie…', answer: 'Terminé, fin de la communication', wrong: ['À vous, j’attends votre réponse', 'Reçu, message bien compris', 'Attendez, je reviens vers vous'] },
       ],
       statements: [
         ['« Roger » signifie « reçu ».', true],

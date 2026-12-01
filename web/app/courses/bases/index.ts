@@ -60,7 +60,7 @@ export const bases = quizCourse({
       id: 'draft', name: 'Flottaison et tirant d’eau', visual: boat('draft', true),
       intro: 'La **ligne de flottaison** est la limite entre la coque et l’eau. Le **tirant d’eau** est la hauteur de la partie **sous l’eau**, jusqu’au point le plus bas. Le bateau ne passe que là où l’eau est **plus profonde** que son tirant d’eau.',
       questions: [
-        { prompt: WHAT, visual: boat('waterline'), answer: 'La ligne de flottaison', wrong: ['Le tirant d’eau', 'Le travers', 'La poupe'] },
+        { prompt: WHAT, visual: boat('waterline'), answer: 'La ligne de flottaison', wrong: ['Le tirant d’eau', 'Le franc-bord', 'La ligne de mouillage'] },
         { prompt: WHAT, visual: boat('draft'), answer: 'Le tirant d’eau', wrong: ['La ligne de flottaison', 'Le travers', 'La proue'] },
         { prompt: 'Mon bateau a 1,5 m de tirant d’eau. Où peut-il passer sans toucher le fond ?', answer: 'Là où il y a 2 m d’eau', wrong: ['Là où il y a 1 m d’eau', 'Là où il y a 1,2 m d’eau'] },
       ],

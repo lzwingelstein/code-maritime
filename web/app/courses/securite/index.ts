@@ -117,8 +117,8 @@ export const securite = quizCourse({
       id: 'kill-cord', name: 'Coupe-circuit', visual: picto('cord', 'securite'),
       intro: 'Quand le bateau en a un, le **coupe-circuit** est **attaché au poignet, à la jambe ou au gilet** du pilote **dès que le moteur tourne** : s’il tombe à l’eau, le moteur s’arrête. Un **second** coupe-circuit doit être facile à atteindre, et tout le monde à bord sait où il est.',
       questions: [
-        { prompt: 'Le moteur tourne. Le coupe-circuit est…', answer: 'Attaché au pilote (poignet, jambe ou gilet)', wrong: ['Rangé près du moteur', 'Retiré pour ne pas gêner', 'Attaché au volant'] },
-        { prompt: 'À quoi sert le coupe-circuit ?', answer: 'À arrêter le moteur si le pilote tombe à l’eau', wrong: ['À couper la batterie la nuit', 'À limiter la vitesse à 5 nœuds'] },
+        { prompt: 'Le moteur tourne. Le coupe-circuit est…', answer: 'Attaché au pilote', wrong: ['Rangé près du moteur', 'Retiré pour ne pas gêner', 'Attaché au volant'] },
+        { prompt: 'À quoi sert le coupe-circuit ?', answer: 'À arrêter le moteur si le pilote tombe à l’eau', wrong: ['À couper la batterie quand on quitte le bord', 'À limiter la vitesse dans la bande des 300 m'] },
       ],
       statements: [
         ['Le coupe-circuit doit être attaché au pilote dès que le moteur tourne.', true],
@@ -143,7 +143,7 @@ export const securite = quizCourse({
       questions: [
         { prompt: 'Combien de feux rouges à main en armement côtier ?', answer: '3', wrong: ['1', '2', '6'] },
         { prompt: 'Lequel de ces équipements ajoute l’armement côtier ?', answer: 'Une bouée de sauvetage', wrong: ['Un extincteur', 'Un bout de remorquage', 'Un dispositif lumineux'] },
-        { prompt: 'Quels documents faut-il à bord en armement côtier ?', answer: 'Cartes marines officielles, RIPAM et document sur le balisage', wrong: ['Le manuel du moteur seulement', 'Un plan de la plage', 'Aucun document'] },
+        { prompt: 'Quels documents faut-il à bord en armement côtier ?', answer: 'Cartes marines officielles, RIPAM et document sur le balisage', wrong: ['Une carte routière, le manuel du moteur et l’annuaire des marées', 'Le certificat d’enregistrement, sans carte marine', 'Un guide touristique de la côte et la liste des ports'] },
       ],
       statements: [
         ['L’armement côtier comprend un compas magnétique étanche.', true],
@@ -177,7 +177,7 @@ export const securite = quizCourse({
       intro: 'Si quelqu’un tombe à l’eau : **crier « un homme à la mer »**, **lancer la bouée**, **désigner quelqu’un qui ne le quitte pas des yeux** et le montre du bras, **éloigner l’hélice** de la personne (débrayer), noter la position (touche MOB du GPS) et **alerter les secours** si besoin : **VHF canal 16** en priorité en mer, ou le **196** au téléphone (CROSS).',
       questions: [
         { prompt: 'Quelqu’un tombe à l’eau. Le premier réflexe est de…', answer: 'Crier « un homme à la mer » et lancer la bouée', wrong: ['Plonger tout de suite pour le chercher', 'Accélérer pour faire demi-tour', 'Appeler sa famille'] },
-        { prompt: 'Pendant la manœuvre pour récupérer une personne tombée à l’eau, un équipier…', answer: 'Ne quitte pas des yeux la victime et la montre du bras', wrong: ['Prépare le mouillage', 'Range le pont', 'Va chercher les papiers du bateau'] },
+        { prompt: 'Pendant la manœuvre pour récupérer une personne tombée à l’eau, un équipier…', answer: 'Ne quitte pas des yeux la victime et la montre du bras', wrong: ['Prépare le mouillage pour s’arrêter près d’elle', 'Plonge tout de suite pour aller la chercher', 'Range le pont pour dégager la place'] },
         { prompt: 'Depuis un téléphone, le numéro d’urgence en mer est le…', answer: '196', wrong: ['15', '17', '115'] },
       ],
       statements: [
