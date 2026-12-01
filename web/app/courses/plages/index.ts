@@ -59,7 +59,7 @@ export const plages = quizCourse({
       id: 'swim-zone', name: 'Zone réservée à la baignade', visual: mark('beach-limit'),
       intro: 'Les mêmes **bouées sphériques jaunes**, mais **très rapprochées**, délimitent une **zone réservée à la baignade** : **interdite aux engins à moteur**, scooters des mers compris.',
       questions: [
-        { prompt: 'Des bouées sphériques jaunes très rapprochées délimitent…', answer: 'Une zone réservée à la baignade', wrong: ['Un chenal traversier', 'Une zone de mouillage', 'Un danger isolé'] },
+        { prompt: 'Des bouées sphériques jaunes très rapprochées délimitent…', answer: 'Une zone réservée à la baignade', wrong: ['Un chenal traversier vers la plage', 'Une zone de mouillage réservée', 'La limite de la bande des 300 m'] },
         { prompt: 'Qui peut entrer dans une zone réservée à la baignade ?', answer: 'Les baigneurs', wrong: ['Les scooters des mers à 5 nœuds', 'Les bateaux à moteur au ralenti', 'Tous les bateaux'] },
       ],
       statements: [
@@ -85,7 +85,7 @@ export const plages = quizCourse({
       questions: [
         { prompt: which, visual: mark('beach-port'), answer: 'Bâbord de chenal traversier', wrong: ['Tribord de chenal traversier', 'Limite de la bande des 300 m', 'Latérale bâbord'] },
         { prompt: 'En venant du large, je laisse la bouée jaune cylindrique d’un chenal traversier…', answer: 'À bâbord', wrong: ['À tribord'] },
-        { prompt: 'À quoi sert un chenal traversier ?', answer: 'À traverser la bande des 300 m pour quitter ou rejoindre le rivage', wrong: ['À mouiller près de la plage', 'À se baigner en sécurité', 'À dépasser les 5 nœuds'] },
+        { prompt: 'À quoi sert un chenal traversier ?', answer: 'À traverser la bande des 300 m', wrong: ['À mouiller près de la plage', 'À se baigner en sécurité', 'À dépasser les 5 nœuds'] },
       ],
       statements: [
         ['Le chenal traversier est interdit aux baigneurs.', true],
@@ -134,7 +134,7 @@ export const plages = quizCourse({
       intro: 'En **région B** (Amériques, Antilles, Guyane, Saint-Pierre-et-Miquelon, Japon, Corée, Philippines), les **couleurs** des latérales sont **inversées** : bâbord est **vert**. La **forme ne change pas** : cylindre à bâbord.',
       questions: [
         { prompt: 'En région B, en rentrant au port, cette marque se laisse…', visual: mark('port-b'), answer: 'À bâbord', wrong: ['À tribord'] },
-        { prompt: 'Entre la région A et la région B, qu’est-ce qui change sur les latérales ?', answer: 'Les couleurs', wrong: ['Les formes', 'Les couleurs et les formes', 'Rien'] },
+        { prompt: 'Entre la région A et la région B, qu’est-ce qui change sur les latérales ?', answer: 'Les couleurs', wrong: ['Les formes', 'Les couleurs et les formes', 'Le sens du balisage'] },
         { prompt: 'Lequel de ces lieux est en région B ?', answer: 'La Martinique', wrong: ['La Corse', 'La Bretagne', 'La Réunion'] },
       ],
       statements: [
@@ -183,8 +183,8 @@ export const plages = quizCourse({
       id: 'wreck', name: 'Bouée d’épave d’urgence', visual: mark('wreck'),
       intro: 'Bouée à **bandes verticales bleues et jaunes**, surmontée d’une **croix jaune droite** : elle balise une **épave récente**, en attendant le balisage définitif. Son feu est **alternatif bleu et jaune**.',
       questions: [
-        { prompt: which, visual: mark('wreck'), answer: 'Bouée d’épave d’urgence', wrong: ['Marque spéciale', 'Eaux saines', 'Danger isolé'] },
-        { prompt: 'De quelles couleurs est le feu d’une bouée d’épave d’urgence ?', answer: 'Bleu et jaune, en alternance', wrong: ['Blanc, 2 éclats', 'Jaune seul', 'Rouge et blanc'] },
+        { prompt: which, visual: mark('wreck'), answer: 'Bouée d’épave d’urgence', wrong: ['Bouée spéciale', 'Bouée d’eaux saines', 'Bouée de danger isolé'] },
+        { prompt: 'De quelles couleurs est le feu d’une bouée d’épave d’urgence ?', answer: 'Bleu et jaune, en alternance', wrong: ['Blanc, 2 éclats groupés', 'Jaune, à éclats réguliers', 'Rouge et blanc, en alternance'] },
         { prompt: 'Le voyant d’une bouée d’épave d’urgence est…', answer: 'Une croix jaune droite', wrong: ['Un X jaune', 'Deux sphères noires', 'Une sphère rouge'] },
       ],
       statements: [

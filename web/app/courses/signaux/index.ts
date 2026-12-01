@@ -115,7 +115,7 @@ export const signaux = quizCourse({
       intro: '**Au moins 5 sons brefs et rapides** = **je doute de vos intentions** (ou que vous manœuvriez assez pour éviter l’abordage).',
       questions: [
         { prompt: heard, visual: horn(undefined, S, S, S, S, S), answer: MEANINGS.doubt, wrong: others(MEANINGS.doubt, MEANINGS) },
-        { prompt: 'Je ne comprends pas ce que fait l’autre navire. Quel signal fais-je ?', answer: 'Au moins 5 sons brefs et rapides', wrong: ['3 sons brefs', '1 son prolongé', '2 sons prolongés'] },
+        { prompt: 'Je ne comprends pas ce que fait l’autre navire. Quel signal fais-je ?', answer: 'Au moins 5 sons brefs et rapides', wrong: ['3 sons brefs, bien espacés', '1 son prolongé et 2 brefs', '2 sons prolongés et 1 bref'] },
       ],
       statements: [['Au moins cinq sons brefs rapides expriment un doute sur les intentions de l’autre navire.', true], ['Cinq sons brefs sont un signal de détresse.', false]],
       exam: [
@@ -136,8 +136,8 @@ export const signaux = quizCourse({
       id: 'sound-bend', name: '1 son prolongé (coude)', visual: horn(undefined, L),
       intro: 'À l’approche d’un **coude** ou d’un endroit qui **masque la vue** : **1 son prolongé** (4 à 6 s). Un navire qui l’entend de l’autre côté répond par 1 son prolongé.',
       questions: [
-        { prompt: 'En chenal, devant un coude qui cache la vue, ce signal veut dire…', visual: horn(undefined, L), answer: MEANINGS.bend, wrong: others(MEANINGS.bend, MEANINGS) },
-        { prompt: 'J’entends 1 son prolongé de l’autre côté d’un coude. Je réponds par…', answer: '1 son prolongé', wrong: ['1 son bref', '5 sons brefs', 'Rien'] },
+        { prompt: 'En chenal, par beau temps, ce signal veut dire…', visual: horn(undefined, L), answer: MEANINGS.bend, wrong: others(MEANINGS.bend, MEANINGS) },
+        { prompt: 'Derrière un coude, un navire caché signale son approche. Je réponds par…', answer: '1 son prolongé', wrong: ['1 son bref', '5 sons brefs', '2 sons prolongés'] },
       ],
       statements: [['Un son prolongé dure de 4 à 6 secondes.', true], ['À l’approche d’un coude sans visibilité, on émet 3 sons brefs.', false]],
       exam: [
@@ -159,7 +159,7 @@ export const signaux = quizCourse({
       questions: [
         { prompt: heard, visual: horn(undefined, L, L, S), answer: 'Je veux vous dépasser par tribord', wrong: ['Je veux vous dépasser par bâbord', 'J’accepte d’être dépassé', 'Je viens sur tribord'] },
         { prompt: heard, visual: horn(undefined, L, L, S, S), answer: 'Je veux vous dépasser par bâbord', wrong: ['Je veux vous dépasser par tribord', 'J’accepte d’être dépassé', 'Je bats en arrière'] },
-        { prompt: 'On me demande de me dépasser et j’accepte. Ce signal…', visual: horn(undefined, L, S, L, S), answer: 'Est le bon : prolongé, bref, prolongé, bref', wrong: ['Est faux : il faut 2 sons brefs', 'Est faux : il faut 1 son prolongé'] },
+        { prompt: 'On me demande de me dépasser et j’accepte. Ce signal…', visual: horn(undefined, L, S, L, S), answer: 'Est le bon : prolongé, bref, prolongé, bref', wrong: ['Est faux : il faut 2 prolongés et 1 bref', 'Est faux : il faut 5 sons brefs et rapides'] },
       ],
       statements: [['Deux prolongés et un bref : je veux vous dépasser par tribord.', true], ['Le navire dépassé accepte par trois sons brefs.', false]],
       exam: [
@@ -224,7 +224,7 @@ export const signaux = quizCourse({
       intro: '**1 prolongé + 2 brefs** au plus toutes les 2 minutes : **voilier**, **navire en pêche**, **non maître de sa manœuvre**, **à capacité restreinte**, **handicapé par son tirant d’eau**, **remorqueur ou pousseur**.',
       questions: [
         { prompt: 'Dans la brume, j’entends ce signal toutes les 2 minutes. C’est…', visual: horn('toutes les 2 min au plus', L, S, S), answer: FOG.restricted, wrong: others(FOG.restricted, FOG) },
-        { prompt: 'Par brume, un voilier émet…', answer: '1 son prolongé suivi de 2 brefs', wrong: ['1 son prolongé', '2 sons prolongés', '3 sons brefs'] },
+        { prompt: 'Par brume, un voilier émet…', answer: '1 son prolongé suivi de 2 brefs', wrong: ['1 son prolongé, seul', '2 sons prolongés de suite', '1 son prolongé suivi de 3 brefs'] },
       ],
       statements: [['Par brume, un voilier émet 1 prolongé et 2 brefs.', true], ['Par brume, un voilier n’émet aucun signal.', false]],
       exam: [
@@ -245,7 +245,7 @@ export const signaux = quizCourse({
       intro: 'Au **mouillage** par brume : la **cloche** sonne rapidement pendant **environ 5 secondes**, **chaque minute**. Un navire de **moins de 12 m** peut faire **tout autre signal sonore efficace**.',
       questions: [
         { prompt: 'Dans la brume, j’entends une cloche chaque minute. C’est…', visual: horn('chaque minute', 'bell'), answer: FOG.anchor, wrong: others(FOG.anchor, FOG) },
-        { prompt: 'Un bateau de moins de 12 m au mouillage dans la brume…', answer: 'Peut faire un autre signal sonore efficace', wrong: ['N’a besoin d’aucun signal', 'Doit sonner 3 sons brefs'] },
+        { prompt: 'Un bateau de moins de 12 m au mouillage dans la brume…', answer: 'Peut faire un autre signal sonore efficace', wrong: ['Doit sonner la cloche comme un grand navire', 'Émet 2 sons prolongés toutes les 2 minutes'] },
       ],
       statements: [['Au mouillage par brume, on sonne la cloche environ 5 secondes chaque minute.', true], ['Au mouillage par brume, on émet un son prolongé toutes les 2 minutes.', false]],
       exam: [
@@ -349,7 +349,7 @@ export const signaux = quizCourse({
       intro: '**3 feux rouges** fixes (ou à occultations lentes) : **interdiction de passer**. Un **feu jaune** à gauche ajoute une **exception** : seuls les navires qui peuvent naviguer **hors du chenal principal** peuvent passer.',
       questions: [
         { prompt: 'Que signifient ces feux ?', visual: port(['red', 'red', 'red']), answer: PORT.closed, wrong: others(PORT.closed, PORT) },
-        { prompt: 'Avec un feu jaune à gauche, ces feux signifient…', visual: port(['red', 'red', 'red'], { exemption: true }), answer: 'Seuls les navires qui naviguent hors du chenal principal peuvent passer', wrong: ['Personne ne passe', 'Tout le monde passe', 'Danger grave'] },
+        { prompt: 'Avec un feu jaune à gauche, ces feux signifient…', visual: port(['red', 'red', 'red'], { exemption: true }), answer: 'Seuls les navires hors du chenal principal passent', wrong: ['Personne ne passe, même hors du chenal', 'Les bateaux de moins de 20 m passent', 'Danger grave : tout le monde s’arrête'] },
       ],
       statements: [['Trois feux rouges fixes : interdiction de passer.', true], ['Un feu jaune à gauche annule l’interdiction pour tous les navires.', false]],
       exam: [
@@ -392,7 +392,7 @@ export const signaux = quizCourse({
       id: 'port-orders', name: 'Vert, blanc, vert', visual: port(['green', 'white', 'green']),
       intro: '**Vert, blanc, vert** : on ne passe **que sur instruction** (souvent par VHF auprès de la capitainerie).',
       questions: [{ prompt: 'Que signifient ces feux ?', visual: port(['green', 'white', 'green']), answer: PORT.orders, wrong: others(PORT.orders, PORT) },
-        { prompt: 'Devant vert, blanc, vert à l’entrée du port, je…', answer: 'Demande l’autorisation, souvent par VHF', wrong: ['Entre librement', 'Fais demi-tour définitivement'] }],
+        { prompt: 'Devant vert, blanc, vert à l’entrée du port, je…', answer: 'Demande l’autorisation, souvent par VHF', wrong: ['Entre librement, trafic à double sens', 'Attends que les feux passent au vert'] }],
       statements: [['Vert, blanc, vert : on attend l’autorisation de passer.', true], ['Vert, blanc, vert : trafic à double sens, on passe librement.', false]],
       exam: [
         {
@@ -412,7 +412,7 @@ export const signaux = quizCourse({
       id: 'wind-warning', name: 'Avis de vent fort', visual: picto('wind', 'signaux'),
       intro: 'À la sortie de certains ports, un **feu blanc scintillant**, **de jour seulement**, annonce un **vent fort** : vent de **force 6 ou plus** observé ou prévu dans les prochaines heures. Éteint : pas d’avis.',
       questions: [
-        { prompt: 'À la sortie du port, de jour, un feu blanc scintillant est allumé. Il annonce…', answer: 'Un vent de force 6 ou plus, observé ou prévu', wrong: ['Une entrée interdite', 'Un danger grave', 'Une marée haute'] },
+        { prompt: 'À la sortie du port, de jour, un feu blanc scintillant est allumé. Il annonce…', answer: 'Un vent de force 6 ou plus, observé ou prévu', wrong: ['Une entrée de port interdite', 'Un danger grave dans le chenal', 'Une forte marée, à fort coefficient'] },
         { prompt: 'Le feu d’avis de vent fort fonctionne…', answer: 'De jour seulement', wrong: ['De nuit seulement', 'Jour et nuit'] },
       ],
       statements: [['Le feu d’avis de vent fort est un feu blanc scintillant visible de jour.', true], ['Le feu d’avis de vent fort s’allume au-dessus de force 3.', false]],

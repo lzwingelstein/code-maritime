@@ -44,7 +44,7 @@ export const environnement = quizCourse({
       intro: 'Les **eaux noires** viennent des **toilettes**. Les bateaux de plaisance **avec toilettes construits depuis 2008** qui vont dans les **ports** et les **zones de mouillage** doivent avoir une **cuve de stockage** ou un **système de traitement**. **Aucun rejet dans les ports**. Les **eaux grises** (vaisselle, douche) : savons biodégradables et rejets limités.',
       questions: [
         { prompt: 'D’où viennent les eaux noires ?', answer: 'Des toilettes', wrong: ['De la vaisselle', 'De la douche', 'Du moteur'] },
-        { prompt: 'Un bateau avec toilettes construit en 2015 qui va au port doit avoir…', answer: 'Une cuve de stockage ou un système de traitement', wrong: ['Rien de particulier', 'Seulement un seau', 'Un filtre à café'] },
+        { prompt: 'Un bateau avec toilettes construit en 2015 qui va au port doit avoir…', answer: 'Une cuve de stockage ou un système de traitement', wrong: ['Un simple filtre sur la sortie des toilettes', 'Un réservoir d’eau douce supplémentaire', 'Rien, la règle vise les bateaux neufs'] },
         { prompt: 'Dans un port, vider ses toilettes à l’eau est…', answer: 'Interdit', wrong: ['Autorisé la nuit', 'Autorisé si le port est grand'] },
       ],
       statements: [
@@ -68,7 +68,7 @@ export const environnement = quizCourse({
       id: 'antifouling', name: 'Peintures antisalissures et carénage', visual: picto('brush', 'environnement'),
       intro: 'Les **peintures antisalissures** (antifouling) empêchent les algues et coquillages de coller à la coque, mais elles sont **toxiques**. Celles au **TBT** sont **interdites**. On **carène** sur une **aire de carénage** équipée pour récupérer les eaux et les résidus, **pas sur la plage**.',
       questions: [
-        { prompt: 'Où faire le carénage de son bateau ?', answer: 'Sur une aire de carénage équipée', wrong: ['Sur la plage à marée basse', 'Au mouillage, en plongée', 'N’importe où sur le port'] },
+        { prompt: 'Où faire le carénage de son bateau ?', answer: 'Sur une aire de carénage équipée', wrong: ['Sur la plage à marée basse', 'Au mouillage, en plongée', 'Sur le quai du port, au jet d’eau'] },
         { prompt: 'Pourquoi les peintures antisalissures posent-elles problème ?', answer: 'Elles sont toxiques pour le milieu marin', wrong: ['Elles ralentissent le bateau', 'Elles sont interdites pour tous les bateaux'] },
       ],
       statements: [
@@ -93,7 +93,7 @@ export const environnement = quizCourse({
       intro: 'Le pêcheur de loisir respecte les **tailles minimales** (on relâche tout de suite les poissons trop petits) et les **périodes et zones** interdites. Pour certaines espèces (bar, dorade…), il **marque** ses prises en **coupant la partie inférieure de la nageoire caudale**. **Vendre sa pêche est interdit**.',
       questions: [
         { prompt: 'Un poisson est plus petit que la taille minimale. Je…', answer: 'Le relâche tout de suite', wrong: ['Le garde s’il est mort', 'Le garde pour l’appât', 'Le vends'] },
-        { prompt: 'Comment marquer les prises soumises à marquage ?', answer: 'En coupant la partie inférieure de la nageoire caudale', wrong: ['En coupant la nageoire dorsale', 'Avec une étiquette', 'En les vidant'] },
+        { prompt: 'Comment marquer les prises soumises à marquage ?', answer: 'En coupant la partie inférieure de la nageoire caudale', wrong: ['En coupant la partie supérieure de la nageoire caudale', 'En coupant le bout de la nageoire dorsale', 'Avec une étiquette accrochée à la mâchoire'] },
         { prompt: 'Le pêcheur de loisir peut-il vendre ses prises ?', answer: 'Non, c’est interdit', wrong: ['Oui, au marché', 'Oui, au restaurant', 'Oui, sous 5 kg'] },
       ],
       statements: [
@@ -118,7 +118,7 @@ export const environnement = quizCourse({
       intro: 'La **pêche sous-marine** est interdite **avant 16 ans**, **la nuit** (du coucher au lever du soleil) et **avec une bouteille** de plongée. Le pêcheur a une **assurance responsabilité civile**, signale sa position par une **bouée** et ne s’approche pas **à moins de 150 m** des navires et engins de pêche signalés.',
       questions: [
         { prompt: 'Âge minimum pour la pêche sous-marine au fusil-harpon ?', answer: '16 ans', wrong: ['12 ans', '14 ans', '18 ans'] },
-        { prompt: 'La pêche sous-marine avec une bouteille de plongée est…', answer: 'Interdite', wrong: ['Autorisée', 'Autorisée la nuit seulement'] },
+        { prompt: 'La pêche sous-marine avec une bouteille de plongée est…', answer: 'Interdite', wrong: ['Autorisée', 'Autorisée avec une déclaration'] },
         { prompt: 'À quelle distance minimale des engins de pêche signalés doit rester le chasseur sous-marin ?', answer: '150 m', wrong: ['50 m', '300 m', '1 mille'] },
       ],
       statements: [
@@ -143,8 +143,8 @@ export const environnement = quizCourse({
       intro: 'Les **sondes** (chiffres sur l’eau) donnent la profondeur en mètres sous le **zéro hydrographique**, voisin des **plus basses mers** (coefficient 120) : il y a donc **au moins** cette profondeur. Une sonde **soulignée** est un **découvrant** (hauteur au-dessus du zéro). Couleurs : **bistre** = terre, **vert** = estran (couvre et découvre), **bleu** = petits fonds.',
       questions: [
         { prompt: 'Une sonde de 5 sur la carte signifie…', answer: 'Au moins 5 m d’eau aux plus basses mers', wrong: ['5 m d’eau à marée haute', 'Une roche à 5 m au-dessus de l’eau', '5 brasses'] },
-        { prompt: 'Sur une carte marine, la couleur verte indique…', answer: 'L’estran, qui couvre et découvre', wrong: ['La terre', 'Les grands fonds', 'Une zone interdite'] },
-        { prompt: 'Une sonde soulignée indique…', answer: 'Un découvrant, au-dessus du zéro des cartes', wrong: ['Une épave', 'Une grande profondeur', 'Un mouillage'] },
+        { prompt: 'Sur une carte marine, la couleur verte indique…', answer: 'L’estran, qui couvre et découvre', wrong: ['La terre, au-dessus des plus hautes mers', 'Les petits fonds, de moins de 10 m', 'Une zone de protection marine'] },
+        { prompt: 'Une sonde soulignée indique…', answer: 'Un découvrant, au-dessus du zéro des cartes', wrong: ['Une épave dangereuse pour la navigation', 'Une grande profondeur, à plus de 50 m', 'Un mouillage conseillé par la carte'] },
       ],
       statements: [
         ['Les sondes sont rapportées au zéro hydrographique.', true],
@@ -214,7 +214,7 @@ export const environnement = quizCourse({
       questions: [
         { prompt: 'Combien de temps environ entre une basse mer et la pleine mer suivante ?', answer: 'Environ 6 heures', wrong: ['Environ 3 heures', 'Environ 12 heures', 'Environ 24 heures'] },
         { prompt: 'Un coefficient de 105, c’est une marée de…', answer: 'Vives-eaux', wrong: ['Mortes-eaux', 'Marée moyenne'] },
-        { prompt: 'Le marnage est…', answer: 'La différence de hauteur entre pleine mer et basse mer', wrong: ['La vitesse du courant', 'L’heure de la pleine mer', 'La profondeur au zéro des cartes'] },
+        { prompt: 'Le marnage est…', answer: 'La différence de hauteur entre pleine mer et basse mer', wrong: ['La vitesse du courant entre pleine mer et basse mer', 'La durée qui sépare pleine mer et basse mer', 'La profondeur d’eau au zéro des cartes'] },
       ],
       statements: [
         ['Plus le coefficient est grand, plus le marnage et les courants sont forts.', true],

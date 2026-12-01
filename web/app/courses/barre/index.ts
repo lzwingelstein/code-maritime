@@ -10,8 +10,8 @@ const scene = (me: EncounterVessel, other: EncounterVessel, bearing: number, hea
   ({ type: 'encounter', me, other, bearing, heading, ...extra })
 
 const WHO = 'Qui doit manœuvrer ?'
-const who = (answer: 'Moi' | 'L’autre navire' | 'Les deux') =>
-  ({ answer, wrong: (['Moi', 'L’autre navire', 'Les deux'] as const).filter(x => x !== answer) })
+const who = (answer: 'Moi' | 'Lui' | 'Les deux') =>
+  ({ answer, wrong: (['Moi', 'Lui', 'Les deux'] as const).filter(x => x !== answer) })
 
 export const barre = quizCourse({
   id: 'barre',
@@ -50,9 +50,9 @@ export const barre = quizCourse({
       id: 'crossing-port', name: 'Il arrive sur ma gauche', visual: scene('power', 'power', 300, 90),
       intro: 'Si l’autre navire à moteur arrive de **ma gauche** (bâbord), c’est **lui** qui s’écarte. Je **garde mon cap** (la direction de mon avant) **et ma vitesse**, en surveillant : s’il ne manœuvre pas, j’agis seul, **sans venir sur bâbord**.',
       questions: [
-        { prompt: WHO, visual: scene('power', 'power', 300, 90), ...who('L’autre navire') },
+        { prompt: WHO, visual: scene('power', 'power', 300, 90), ...who('Lui') },
         { prompt: 'Que dois-je faire ?', visual: scene('power', 'power', 300, 90), answer: 'Garder mon cap et ma vitesse', wrong: ['Venir sur bâbord', 'M’arrêter', 'Venir tout de suite sur tribord'] },
-        { prompt: 'Il arrive sur ma gauche, ne manœuvre pas, et le risque d’abordage grandit. Je…', visual: scene('power', 'power', 320, 110), answer: 'Manœuvre seul, sans venir sur bâbord', wrong: ['Garde mon cap jusqu’au bout', 'Viens sur bâbord, vers lui'] },
+        { prompt: 'Il arrive sur ma gauche, ne manœuvre pas, et le risque d’abordage grandit. Je…', visual: scene('power', 'power', 320, 110), answer: 'Manœuvre seul, sans venir sur bâbord', wrong: ['Garde mon cap et ma vitesse jusqu’au bout', 'Manœuvre seul, en venant sur bâbord', 'Attends qu’il réponde à mon appel VHF'] },
         { prompt: '« Garder son cap », c’est…', answer: 'Garder la même direction', wrong: ['Garder la même vitesse', 'S’arrêter', 'Rester près de la côte'] },
       ],
       statements: [
@@ -88,8 +88,8 @@ export const barre = quizCourse({
       id: 'give-way-manner', name: 'Comment s’écarter', visual: picto('turn', 'barre'),
       intro: 'Celui qui doit s’écarter manœuvre **tôt et franchement**, pour passer **largement**. Le privilégié garde **cap et vitesse**, mais si l’abordage devient inévitable, il fait **la manœuvre la plus utile**.',
       questions: [
-        { prompt: 'Le navire qui doit s’écarter manœuvre…', answer: 'Tôt et franchement', wrong: ['Au dernier moment', 'Par petites touches pour ne pas gêner', 'Seulement si l’autre le demande'] },
-        { prompt: 'L’abordage devient inévitable. Le navire privilégié…', answer: 'Fait la manœuvre la plus utile pour l’éviter', wrong: ['Garde quand même son cap', 'Attend que l’autre manœuvre'] },
+        { prompt: 'Le navire qui doit s’écarter manœuvre…', answer: 'Tôt et franchement', wrong: ['Au dernier moment', 'Par petites touches pour ne pas gêner', 'Quand l’autre a fini de manœuvrer'] },
+        { prompt: 'L’abordage devient inévitable. Le navire privilégié…', answer: 'Fait la manœuvre la plus utile pour l’éviter', wrong: ['Garde quand même son cap et sa vitesse', 'Attend que l’autre manœuvre en premier'] },
       ],
       statements: [
         ['Une manœuvre d’évitement doit être nette pour que l’autre la voie.', true],
@@ -138,7 +138,7 @@ export const barre = quizCourse({
       intro: 'Le navire qui en **rattrape** un autre (il arrive à plus de 22,5° sur l’arrière de son travers) **s’écarte**, quel qu’il soit, **même un voilier**. Il le reste jusqu’à ce qu’il soit dégagé. En cas de doute, on se considère comme rattrapant.',
       questions: [
         { prompt: 'Je vais plus vite que lui et je le rattrape. ' + WHO, visual: scene('power', 'power', 0, 0), ...who('Moi') },
-        { prompt: 'Il va plus vite que moi et me rattrape. ' + WHO, visual: scene('power', 'power', 180, 0), ...who('L’autre navire') },
+        { prompt: 'Il va plus vite que moi et me rattrape. ' + WHO, visual: scene('power', 'power', 180, 0), ...who('Lui') },
         { prompt: 'Je suis un voilier et je rattrape un navire à moteur. ' + WHO, visual: scene('sail', 'power', 0, 0), ...who('Moi') },
       ],
       statements: [
@@ -190,8 +190,8 @@ export const barre = quizCourse({
       intro: 'Un **voilier** s’écarte d’un navire **en pêche**, d’un navire **à capacité de manœuvre restreinte** et d’un navire **non maître de sa manœuvre**. Un **navire en pêche** s’écarte des deux derniers. Et tous évitent de **gêner** un navire **handicapé par son tirant d’eau**.',
       questions: [
         { prompt: 'Je suis à la voile. ' + WHO, visual: scene('sail', 'fishing', 60, 270, { wind: 300 }), ...who('Moi') },
-        { prompt: 'Un chalutier en pêche croise un navire non maître de sa manœuvre. Qui s’écarte ?', answer: 'Le chalutier', wrong: ['Le navire non maître de sa manœuvre', 'Aucun des deux'] },
-        { prompt: 'Lequel de ces navires est le plus prioritaire ?', answer: 'Navire non maître de sa manœuvre', wrong: ['Chalutier en pêche', 'Voilier', 'Navire à moteur'] },
+        { prompt: 'Un chalutier en pêche croise un navire non maître de sa manœuvre. Qui s’écarte ?', answer: 'Le chalutier', wrong: ['Le navire non maître de sa manœuvre', 'Le plus rapide des deux'] },
+        { prompt: 'Lequel de ces navires est le plus prioritaire ?', answer: 'Navire non maître de sa manœuvre', wrong: ['Chalutier en pêche', 'Voilier sous voiles', 'Navire à moteur de 50 m ou plus'] },
       ],
       statements: [
         ['Un voilier doit s’écarter d’un chalutier en pêche.', true],
@@ -215,7 +215,7 @@ export const barre = quizCourse({
       intro: 'Deux voiliers qui reçoivent le vent de **bords différents** : celui qui reçoit le vent de **bâbord** (de sa gauche), dit **bâbord amures**, **s’écarte** de celui qui est **tribord amures**.',
       questions: [
         { prompt: 'Je reçois le vent de bâbord, lui de tribord. ' + WHO, visual: scene('sail', 'sail', 50, 240, { wind: 300 }), ...who('Moi') },
-        { prompt: 'Je reçois le vent de tribord, lui de bâbord. ' + WHO, visual: scene('sail', 'sail', 310, 120, { wind: 60 }), ...who('L’autre navire') },
+        { prompt: 'Je reçois le vent de tribord, lui de bâbord. ' + WHO, visual: scene('sail', 'sail', 310, 120, { wind: 60 }), ...who('Lui') },
         { prompt: 'Entre deux voiliers aux vents de bords différents, s’écarte celui qui reçoit le vent…', answer: 'De bâbord', wrong: ['De tribord', 'De l’arrière'] },
         { prompt: 'Un voilier bâbord amures croise un voilier tribord amures. Qui s’écarte ?', answer: 'Le voilier bâbord amures', wrong: ['Le voilier tribord amures', 'Le plus rapide'] },
       ],
@@ -241,7 +241,7 @@ export const barre = quizCourse({
       id: 'sail-windward', name: 'Deux voiliers, même bord', visual: scene('sail', 'sail', 290, 20, { wind: 270 }),
       intro: 'Deux voiliers qui reçoivent le vent du **même bord** : celui qui est **au vent** (du côté d’où vient le vent) **s’écarte** de celui qui est **sous le vent**. En cas de doute sur le bord de l’autre, on s’écarte.',
       questions: [
-        { prompt: 'Même bord de vent, il est plus près du vent que moi. ' + WHO, visual: scene('sail', 'sail', 290, 20, { wind: 270 }), ...who('L’autre navire') },
+        { prompt: 'Même bord de vent, il est plus près du vent que moi. ' + WHO, visual: scene('sail', 'sail', 290, 20, { wind: 270 }), ...who('Lui') },
         { prompt: 'Même bord de vent, je suis plus près du vent que lui. ' + WHO, visual: scene('sail', 'sail', 70, 340, { wind: 270 }), ...who('Moi') },
         { prompt: 'Deux voiliers reçoivent le vent du même bord. Qui s’écarte ?', answer: 'Celui qui est au vent', wrong: ['Celui qui est sous le vent', 'Le plus petit', 'Celui qui va le plus vite'] },
       ],
