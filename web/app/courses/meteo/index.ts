@@ -180,7 +180,7 @@ export const meteo = quizCourse({
         {
           prompt: 'Le bulletin annonce une mer agitée :',
           statements: [
-            ['les vagues font de 1,25 à 2,5 m', true],
+            ['les vagues font de 1,25 à 2,5 m de hauteur', true],
             ['les vagues font moins de 0,5 m, mer belle', false],
             ['les vagues dépassent 6 m, mer grosse', false],
             ['la mer est calme, sans aucune vague', false],
@@ -207,7 +207,7 @@ export const meteo = quizCourse({
           statements: [
             ['je regarde la prévision pour toute la sortie', true],
             ['je tiens compte des rafales', true],
-            ['je regarde seulement le ciel au départ', false],
+            ['je me fie au ciel du départ', false],
             ['une fois en mer, je n’écoute plus les bulletins', false],
           ],
           explanation: 'Prévision pour toute la durée de la sortie, rafales comprises, et on réécoute les bulletins en mer.',
@@ -215,7 +215,7 @@ export const meteo = quizCourse({
         {
           prompt: 'Le vent souffle contre le courant :',
           statements: [
-            ['la mer devient plus dure', true],
+            ['la mer se lève et devient plus dure', true],
             ['la mer se calme, le courant la lisse', false],
             ['le courant s’arrête de couler', false],
             ['les vagues deviennent plus longues et douces', false],

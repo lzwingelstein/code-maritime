@@ -40,10 +40,10 @@ export const reglementation = quizCourse({
         {
           prompt: 'Le permis plaisance est obligatoire :',
           statements: [
-            ['au-delà de 4,5 kW (6 ch)', true],
+            ['pour un bateau à moteur de plus de 4,5 kW (6 ch)', true],
             ['pour un voilier sans moteur', false],
-            ['seulement au-delà de 2 milles', false],
-            ['seulement pour naviguer de nuit', false],
+            ['dès qu’on sort de la bande des 300 m', false],
+            ['pour un bateau de location, même à voile', false],
           ],
           explanation: 'Obligatoire pour un bateau à moteur de plus de 4,5 kW (6 ch), dès 16 ans.',
         },
@@ -64,7 +64,7 @@ export const reglementation = quizCourse({
         {
           prompt: 'Mon bateau a toujours son acte de francisation de 2015 :',
           statements: [
-            ['il reste valable', true],
+            ['il reste valable, même depuis la réforme de 2022', true],
             ['il est périmé depuis 2022', false],
             ['il remplace mon permis', false],
             ['il faut aussi une carte grise', false],
@@ -114,8 +114,8 @@ export const reglementation = quizCourse({
           prompt: 'Mon bateau est de catégorie C. Il est conçu pour :',
           statements: [
             ['un vent jusqu’à force 6', true],
-            ['des vagues jusqu’à 2 m', true],
-            ['la haute mer, loin des côtes', false],
+            ['des vagues jusqu’à 2 m de hauteur significative', true],
+            ['la haute mer', false],
             ['un vent de force 8 et des vagues de 4 m', false],
           ],
           explanation: 'C : force 6 et 2 m. B : force 8 et 4 m ; A : au-delà ; D : force 4 et 0,3 m.',
@@ -147,10 +147,10 @@ export const reglementation = quizCourse({
         {
           prompt: 'Je prépare une sortie de 2 heures :',
           statements: [
-            ['je pars avec le plein', true],
+            ['je pars avec le plein, car la mer peut faire grimper la consommation', true],
             ['je garde une marge de sécurité', true],
             ['je prends juste de quoi faire l’aller-retour', false],
-            ['par mer calme, pas besoin de réserve', false],
+            ['je pars sans réserve', false],
           ],
           explanation: 'Toujours le plein et une marge : vent, mer et vitesse font grimper la consommation.',
         },
@@ -209,7 +209,7 @@ export const reglementation = quizCourse({
       intro: 'Pour tracter un skieur, une bouée ou un wakeboard : **2 personnes d’au moins 16 ans** à bord, **l’une conduit**, **l’autre surveille** les personnes tractées. Elles portent un **gilet de couleur vive**, et le bateau doit pouvoir **les embarquer toutes** en plus de l’équipage.',
       questions: [
         { prompt: 'Combien de personnes faut-il au minimum à bord du bateau tracteur ?', answer: '2 : un pilote et un observateur', wrong: ['1 seul pilote', '3 personnes', 'Aucune règle'] },
-        { prompt: 'Le rôle de la deuxième personne à bord est de…', answer: 'Surveiller en permanence les personnes tractées', wrong: ['Prendre des photos', 'Préparer le mouillage', 'Conduire à tour de rôle'] },
+        { prompt: 'Quand on tracte un skieur ou une bouée, le rôle de la deuxième personne à bord est de…', answer: 'Surveiller en permanence les personnes tractées', wrong: ['Prendre des photos', 'Préparer le mouillage', 'Conduire à tour de rôle'] },
       ],
       statements: [
         ['Les personnes tractées portent un gilet de couleur vive.', true],
@@ -243,7 +243,7 @@ export const reglementation = quizCourse({
         {
           prompt: 'Feux rouge et vert allumés ensemble à l’entrée d’une écluse :',
           statements: [
-            ['l’écluse se prépare', true],
+            ['l’écluse se prépare pour le prochain passage', true],
             ['je n’entre pas encore', true],
             ['j’entre tout de suite', false],
             ['l’écluse est fermée pour la journée', false],

@@ -60,7 +60,7 @@ export const VESSELS: Record<VesselId, Vessel> = {
     statements: [
       ['En route, un navire à moteur montre un feu de tête de mât, ses feux de côté et son feu de poupe.', true],
       ['Le feu de poupe est rouge.', false],
-      ['Si je vois son feu vert, je le vois par son tribord.', true],
+      ['Si je vois le feu vert d’un navire, je le vois par son tribord.', true],
     ],
   },
   power50: {
@@ -69,7 +69,7 @@ export const VESSELS: Record<VesselId, Vessel> = {
     intro: 'À partir de 50 m, **deux feux de tête de mât** sont obligatoires : celui de l’arrière est **plus haut**. Vu de côté, ils montrent où va le navire. (En dessous de 50 m, le second est facultatif.)',
     statements: [
       ['À partir de 50 m, un navire à moteur doit porter deux feux de tête de mât.', true],
-      ['Le feu de tête de mât arrière est plus bas que celui de l’avant.', false],
+      ['Sur un navire de 50 m ou plus, le feu de tête de mât arrière est plus bas que celui de l’avant.', false],
     ],
   },
   sail: {
@@ -131,8 +131,8 @@ export const VESSELS: Record<VesselId, Vessel> = {
     intro: '**Deux feux rouges** l’un au-dessus de l’autre : avarie, il ne peut pas manœuvrer. **Pas de feu de tête de mât** ; en route, il ajoute ses feux de côté et de poupe. De jour : **deux boules noires**.',
     statements: [
       ['Deux feux rouges superposés : navire non maître de sa manœuvre.', true],
-      ['Il montre un feu de tête de mât quand il fait route.', false],
-      ['De jour, il hisse deux boules noires.', true],
+      ['Un navire non maître de sa manœuvre montre un feu de tête de mât quand il fait route.', false],
+      ['De jour, un navire non maître de sa manœuvre hisse deux boules noires.', true],
     ],
   },
   ram: {
@@ -143,8 +143,8 @@ export const VESSELS: Record<VesselId, Vessel> = {
     intro: '**Rouge, blanc, rouge** superposés : un navire gêné par son travail (dragage, câble, ravitaillement…). En route, il ajoute ses feux de tête de mât, de côté et de poupe. De jour : **boule, bicône (un losange), boule**.',
     statements: [
       ['Rouge, blanc, rouge superposés : navire à capacité de manœuvre restreinte.', true],
-      ['De jour, il montre trois boules noires.', false],
-      ['De jour, il montre une boule, un bicône et une boule.', true],
+      ['De jour, un navire à capacité de manœuvre restreinte montre trois boules noires.', false],
+      ['De jour, un navire à capacité de manœuvre restreinte montre une boule, un bicône et une boule.', true],
     ],
   },
   cbd: {
@@ -155,18 +155,18 @@ export const VESSELS: Record<VesselId, Vessel> = {
     intro: 'Il **peut** montrer **trois feux rouges** superposés, en plus de ses feux de navire à moteur : trop profond pour s’écarter du chenal. De jour : **un cylindre noir**.',
     statements: [
       ['Trois feux rouges superposés : navire handicapé par son tirant d’eau.', true],
-      ['De jour, il hisse un cylindre noir.', true],
-      ['Il montre deux feux rouges superposés.', false],
+      ['De jour, un navire handicapé par son tirant d’eau hisse un cylindre noir.', true],
+      ['Un navire handicapé par son tirant d’eau montre deux feux rouges superposés.', false],
     ],
   },
   motorsail: {
     id: 'motorsail', name: 'Voilier faisant route au moteur', hull: 'sail', night: false,
-    meaning: 'Voilier qui avance au moteur : il compte comme un navire à moteur',
+    meaning: 'Même voiles hissées, son hélice le pousse : il perd les priorités de la voile',
     lights: [masthead(0.2, 3.2), ...sides(0.8, 0.9), stern(0.9)], shapes: ['cone-down'], shapesForward: true,
     intro: 'Un voilier qui avance au moteur, même voiles hissées, est un navire à moteur. De jour il le signale par **un cône noir pointe en bas**, à l’avant.',
     statements: [
       ['Un voilier qui avance au moteur montre de jour un cône pointe en bas.', true],
-      ['Ce cône a la pointe en haut.', false],
+      ['Le cône d’un voilier qui avance au moteur a la pointe en haut.', false],
     ],
   },
 }

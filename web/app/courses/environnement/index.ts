@@ -32,7 +32,7 @@ export const environnement = quizCourse({
           statements: [
             ['je les garde à bord et les dépose au port', true],
             ['je les jette au large, loin des plages', false],
-            ['je jette seulement ce qui est biodégradable', false],
+            ['je jette à la mer ce qui est biodégradable', false],
             ['je les brûle à bord en fin de journée', false],
           ],
           explanation: 'Rien à la mer : tout se garde à bord et se dépose dans les installations du port.',

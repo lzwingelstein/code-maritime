@@ -20,7 +20,7 @@ export const EXAM_QUESTIONS: Partial<Record<VesselId, ExamQuestion[]>> = {
       visual: night('power', 'starboard'),
       statements: [
         ['est un navire à moteur', true],
-        ['me montre son tribord', true],
+        ['me montre son tribord, je ne vois que le vert', true],
         ['vient droit sur moi, je vois ses deux côtés', false],
         ['me montre son bâbord, côté rouge', false],
       ],
@@ -33,7 +33,7 @@ export const EXAM_QUESTIONS: Partial<Record<VesselId, ExamQuestion[]>> = {
       prompt: 'De nuit, je vois deux feux blancs, celui de l’arrière plus haut, et un feu vert. Ce navire :',
       visual: night('power50', 'starboard'),
       statements: [
-        ['mesure 50 m ou plus', true],
+        ['est un navire à moteur de 50 m ou plus de long', true],
         ['me montre son bâbord', false],
         ['est au mouillage, avec deux feux blancs', false],
         ['a son feu de tête de mât avant plus haut', false],
@@ -48,7 +48,7 @@ export const EXAM_QUESTIONS: Partial<Record<VesselId, ExamQuestion[]>> = {
       visual: night('sail', 'ahead'),
       statements: [
         ['est un voilier sous voiles', true],
-        ['vient vers moi', true],
+        ['vient vers moi, je le vois de face', true],
         ['est un navire à moteur de moins de 50 m', false],
         ['s’éloigne de moi, je vois sa poupe', false],
       ],
@@ -73,7 +73,7 @@ export const EXAM_QUESTIONS: Partial<Record<VesselId, ExamQuestion[]>> = {
       prompt: 'De jour, ce navire hisse deux cônes noirs réunis par la pointe :',
       visual: day('trawler'),
       statements: [
-        ['il est en pêche', true],
+        ['il est en pêche, au chalut ou avec d’autres engins', true],
         ['c’est un voilier au moteur', false],
         ['il est au mouillage', false],
         ['il est non maître de sa manœuvre', false],
@@ -141,8 +141,8 @@ export const EXAM_QUESTIONS: Partial<Record<VesselId, ExamQuestion[]>> = {
       visual: night('nuc', 'ahead'),
       statements: [
         ['est non maître de sa manœuvre', true],
-        ['ne peut pas s’écarter de ma route', true],
-        ['a une capacité de manœuvre restreinte par son travail', false],
+        ['ne peut pas manœuvrer pour s’écarter de ma route', true],
+        ['a une capacité de manœuvre restreinte', false],
         ['est handicapé par son tirant d’eau', false],
       ],
       explanation: 'Deux rouges : non maître de sa manœuvre (avarie). Rouge-blanc-rouge : capacité restreinte ; trois rouges : tirant d’eau.',
