@@ -51,8 +51,13 @@ pêcheur) ne sont jamais proposés ensemble.
 
 ### Unité · L’alphabet radio (après VHF et sauvetage)
 Une **fiche par lettre** (26), pour que la répétition espacée suive chaque lettre. Trois formes de question :
-lettre → mot (grande tuile, 4 mots), mot → lettre (le mot écrit, « Écouter » le lit en anglais, 6 lettres),
-épeler (« Épelle KAYAK » : on touche les mots dans l’ordre pour remplir une case par lettre, « Effacer » pour corriger).
+lettre → mot (grande tuile, 4 mots qui commencent **tous** par cette lettre : « P » → Papa, Pierre, Peter, Paris),
+le vrai mot (« Lequel fait partie de l’alphabet radio ? » : 4 mots aux initiales différentes, un seul est le bon),
+épeler (« Épelle KAYAK » : on touche les mots dans l’ordre pour remplir une case par lettre, « Effacer » pour corriger ;
+les tuiles en trop sont de faux mots pour les lettres du mot, par exemple King à côté de Kilo).
+Les faux mots (`DECOYS`) viennent de l’ancien alphabet français (Anatole, Berthe…), de l’alphabet anglais des années 1940
+(Able, Baker…) ou de prénoms et lieux : on ne trouve jamais la réponse à sa seule initiale. L’ancienne forme
+« mot → lettre » est retirée : la lettre était l’initiale du mot affiché.
 1. De A à I · 2. De J à R · 3. De S à Z · 4. Épeler un nom · 5. Révision
 Hors examen blanc : à parts égales, une unité de 26 lettres pèserait 4 questions sur 40. La leçon VHF « Alphabet et anglais » devient « Anglais de base ».
 L’ancienne fiche « alphabet » (une seule pour tout l’alphabet) est migrée au chargement : son niveau sert de départ à chaque lettre pas encore vue.
