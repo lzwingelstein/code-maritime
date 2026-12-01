@@ -20,6 +20,10 @@ describe('practice series', () => {
     for (const id of ids(steps)) expect(Object.keys(known)).toContain(id)
   })
 
+  it('always fills the series, even when a few weak cards take most of the draws', () => {
+    for (let seed = 0; seed < 30; seed++) expect(buildPractice(COURSES, known, now, seeded(seed))).toHaveLength(PRACTICE.questions)
+  })
+
   it('mixes several units', () => {
     const courseOf = (id: string) => COURSES.find(c => c.lessons.some(l => l.plan.cards.includes(id)))!.id
     expect(new Set(ids(buildPractice(COURSES, known, now, seeded(2))).map(courseOf)).size).toBeGreaterThanOrEqual(3)

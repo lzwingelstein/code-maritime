@@ -15,6 +15,8 @@ reste à faire (formulations de l'examen, pièges classiques).
 
 - **40 questions, 5 erreurs admises**, réussite valable 18 mois (art. 1.1). ✅ (corrigé : nous avions écrit 30)
 - Durée d'environ 30 minutes : indiquée par des fiches de formation, pas par l'arrêté. ⚠️ chrono indicatif dans l'examen blanc
+- Sur tablette, **1 ou 2 bonnes réponses par question**, 20 s pour cocher (et décocher), toutes les bonnes réponses à cocher :
+  Codes Rousseau (page permis côtier), digischool (examen La Poste), bateaux.com. ⚠️ non écrit dans l'arrêté ; pas de chrono de 20 s dans l'appli pour l'instant
 
 ## Programme officiel de l'option côtière (art. 1.2) et couverture
 
@@ -49,6 +51,9 @@ reste à faire (formulations de l'examen, pièges classiques).
 | Marque spéciale jaune, voyant X jaune, feu jaune | ✅ |
 | Voyants des cardinales, du danger isolé (2 sphères noires) et des eaux saines (sphère rouge) | ⚠️ standard AISM, non relu dans l'extrait SHOM consulté |
 | Bouée d'épave d'urgence (bleu et jaune) | ❌ absente de l'appli → issue balisage |
+| Questions « comme à l'examen » (`balisage/exam-questions.ts`) : en sortant du port, verte à bâbord et rouge à tribord ; feux de nuit des latérales, cardinales et du danger isolé ; cardinale Est reconnue à ses couleurs sans voyant | ✅ mêmes points que ci-dessus |
+| Danger isolé : danger de faible étendue sous la marque ou tout près ; eaux saines : se laisse d'un côté comme de l'autre, milieu de chenal ou atterrissage | ⚠️ standard AISM, non relu dans l'extrait SHOM consulté |
+| L'éclat long de la cardinale Sud sert à ne pas confondre ses 6 éclats avec ceux de l'Est (3) ou de l'Ouest (9) | ⚠️ standard AISM, non relu dans l'extrait SHOM consulté |
 
 ## Unité 3 · Balisage : plages, région B, épaves
 
@@ -169,6 +174,15 @@ reste à faire (formulations de l'examen, pièges classiques).
 
 Non couverts pour l'instant : remorquage et poussage (règle 24), navire échoué (règle 30), navires de moins de 7 m / 12 m,
 feu du pêcheur dont l'engin s'étend à plus de 150 m.
+
+## Questions « comme à l'examen » — toutes les unités
+
+Les questions à 4 affirmations (`exam` des fiches, `balisage/exam-questions.ts`, `navires/exam-questions.ts`) reformulent
+les points déjà vérifiés de chaque unité, plus haut : elles n'ajoutent aucun fait nouveau. Seuls des calculs en découlent
+(6 nœuds pendant 30 min = 3 milles ; 3/12 d'un marnage de 6 m = 1,50 m). Les affirmations fausses sont des erreurs
+classiques (rouge à bâbord en sortant, GPS à la place du compas, force Beaufort lue sur les rafales…). Trois relectures
+ont été faites à l'écriture (contenu, équilibre 1 ou 2 bonnes réponses, longueur des réponses, doublons et
+contradictions) ; la relecture par un moniteur de bateau-école reste à faire.
 
 ## Lexique — sources des définitions
 

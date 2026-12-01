@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { buildLesson } from '~/engine/builder'
 import { seeded } from '~/engine/random'
-import { ASPECT_VESSELS, exerciseGenerator, KINDS } from './exercises'
+import { keyIds } from '~/engine/session'
+import { expectWellFormedExam } from '../exam-check'
+import { EXAM_QUESTIONS } from './exam-questions'
+import { ASPECT_VESSELS, exerciseGenerator, KINDS, LESSON_ORDER } from './exercises'
 import { LESSONS } from './index'
 import { VESSEL_IDS, VESSELS } from './vessels'
 
@@ -16,7 +19,7 @@ describe('ship exercises', () => {
         const e = generate(id, kind, rng)
         if (!e) continue
         const ids = e.choices.map(c => c.id)
-        expect(ids).toContain(e.answer)
+        for (const answer of e.multiple ? keyIds(e.answer) : [e.answer]) expect(ids).toContain(answer)
         expect(new Set(ids).size).toBe(ids.length)
         expect(ids.length).toBeGreaterThanOrEqual(2)
       }
@@ -74,5 +77,21 @@ describe('ship exercises', () => {
     }
     expect(generate('power', 'meaning', rng)).toBeNull()
   })
-})
 
+  it('exam-format questions are well formed, and open from their lesson on', () => {
+    expect(LESSON_ORDER).toEqual(LESSONS.map(l => l.id))
+    for (const q of Object.values(EXAM_QUESTIONS).flat()) expectWellFormedExam(q, LESSON_ORDER)
+    const nightOnly = exerciseGenerator(LESSONS.find(l => l.id === 'navires-genes')!)
+    for (let i = 0; i < 20; i++) expect(nightOnly('anchor', 'exam', rng)!.prompt).not.toMatch(/De jour/)
+    expect(exerciseGenerator(LESSONS[0]!)('anchor', 'exam', rng)).toBeNull()
+  })
+
+  it('every lesson ends with exam-format questions, and the review asks them for every vessel', () => {
+    for (const lesson of LESSONS.filter(l => l.plan.closing)) {
+      const steps = buildLesson(lesson.plan, { rng: seeded(3), isKnown: () => true, generate: exerciseGenerator(lesson), firstKind: lesson.firstKind })
+      const kinds = steps.flatMap(s => (s.type === 'question' ? [s.exercise.kind] : []))
+      expect(kinds.slice(-2)).toEqual(['exam', 'exam'])
+    }
+    for (const id of VESSEL_IDS) expect(exerciseGenerator(review)(id, 'exam', rng)).not.toBeNull()
+  })
+})

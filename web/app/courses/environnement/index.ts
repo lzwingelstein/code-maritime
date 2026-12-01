@@ -26,6 +26,18 @@ export const environnement = quizCourse({
         ['Il est interdit de jeter ses déchets à la mer.', true],
         ['Les sacs plastiques peuvent être jetés au-delà de 3 milles.', false],
       ],
+      exam: [
+        {
+          prompt: 'À bord, j’ai des emballages et des mégots :',
+          statements: [
+            ['je les garde à bord et les dépose au port', true],
+            ['je les jette au large, loin des plages', false],
+            ['je jette seulement ce qui est biodégradable', false],
+            ['je les brûle à bord en fin de journée', false],
+          ],
+          explanation: 'Rien à la mer : tout se garde à bord et se dépose dans les installations du port.',
+        },
+      ],
     },
     {
       id: 'black-water', name: 'Eaux noires et eaux grises', visual: picto('droplet', 'environnement'),
@@ -39,6 +51,18 @@ export const environnement = quizCourse({
         ['Les eaux noires proviennent des toilettes du bord.', true],
         ['On peut vider ses eaux noires dans un port s’il y a du courant.', false],
       ],
+      exam: [
+        {
+          prompt: 'Mon bateau a des toilettes, il date de 2015 et va au port :',
+          statements: [
+            ['il doit avoir une cuve ou un système de traitement', true],
+            ['je ne vide jamais les toilettes dans le port', true],
+            ['je vide la cuve dans le port s’il y a du courant', false],
+            ['aucun équipement n’est exigé pour un bateau récent', false],
+          ],
+          explanation: 'Depuis 2008, cuve ou traitement pour les bateaux avec toilettes qui vont au port ; aucun rejet dans les ports.',
+        },
+      ],
     },
     {
       id: 'antifouling', name: 'Peintures antisalissures et carénage', visual: picto('brush', 'environnement'),
@@ -50,6 +74,18 @@ export const environnement = quizCourse({
       statements: [
         ['Les peintures antisalissures au TBT sont interdites.', true],
         ['On peut gratter sa coque sur la plage, à marée basse.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Je veux caréner mon bateau :',
+          statements: [
+            ['je vais sur une aire de carénage équipée', true],
+            ['je gratte la coque sur la plage, à marée basse', false],
+            ['j’utilise une peinture au TBT, plus efficace', false],
+            ['je carène au mouillage, en plongée', false],
+          ],
+          explanation: 'Carénage sur une aire qui récupère eaux et résidus. Les peintures au TBT sont interdites.',
+        },
       ],
     },
     {
@@ -64,6 +100,18 @@ export const environnement = quizCourse({
         ['Le marquage des prises lutte contre la revente illégale.', true],
         ['La pêche de loisir permet de vendre ses surplus.', false],
       ],
+      exam: [
+        {
+          prompt: 'Je pêche un bar, en pêche de loisir :',
+          statements: [
+            ['je respecte la taille minimale', true],
+            ['je coupe le bas de sa nageoire caudale', true],
+            ['je peux le vendre au marché', false],
+            ['je garde les trop petits s’ils sont morts', false],
+          ],
+          explanation: 'Taille minimale, marquage par la nageoire caudale pour certaines espèces, et jamais de vente.',
+        },
+      ],
     },
     {
       id: 'spearfishing', name: 'Pêche sous-marine', visual: picto('mask', 'environnement'),
@@ -76,6 +124,18 @@ export const environnement = quizCourse({
       statements: [
         ['La pêche sous-marine est interdite la nuit.', true],
         ['Le chasseur sous-marin n’a pas besoin de signaler sa position.', false],
+      ],
+      exam: [
+        {
+          prompt: 'La pêche sous-marine est interdite :',
+          statements: [
+            ['la nuit', true],
+            ['avec une bouteille de plongée', true],
+            ['à partir de 16 ans', false],
+            ['en apnée, de jour, avec une bouée', false],
+          ],
+          explanation: 'Interdite avant 16 ans, la nuit et avec une bouteille. Le pêcheur signale sa position par une bouée.',
+        },
       ],
     },
     {
@@ -90,6 +150,28 @@ export const environnement = quizCourse({
         ['Les sondes sont rapportées au zéro hydrographique.', true],
         ['La couleur bistre indique les grands fonds.', false],
       ],
+      exam: [
+        {
+          prompt: 'Sur la carte, je lis une sonde de 3, en zone bleue :',
+          statements: [
+            ['il y a au moins 3 m d’eau aux plus basses mers', true],
+            ['c’est une zone de petits fonds', true],
+            ['il y a 3 m d’eau, mais seulement à marée haute', false],
+            ['une roche y découvre de 3 m à marée basse', false],
+          ],
+          explanation: 'Sonde : profondeur sous le zéro hydrographique, voisin des plus basses mers. Le bleu marque les petits fonds ; un découvrant a sa sonde soulignée.',
+        },
+        {
+          prompt: 'Sur la carte marine, une zone verte :',
+          statements: [
+            ['couvre et découvre avec la marée', true],
+            ['représente la terre ferme', false],
+            ['signale de grands fonds', false],
+            ['est une zone interdite à la navigation', false],
+          ],
+          explanation: 'Vert : l’estran, qui couvre et découvre. Bistre : la terre. Bleu : les petits fonds.',
+        },
+      ],
     },
     {
       id: 'chart-units', name: 'Mille, nœud et coordonnées', visual: picto('dividers', 'environnement'),
@@ -102,6 +184,28 @@ export const environnement = quizCourse({
       statements: [
         ['Le nœud est une unité de vitesse.', true],
         ['Un mille nautique fait 1 000 mètres.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Je navigue à 6 nœuds pendant 30 minutes :',
+          statements: [
+            ['je parcours 3 milles', true],
+            ['je parcours 6 milles', false],
+            ['je parcours 3 kilomètres', false],
+            ['je parcours 12 milles', false],
+          ],
+          explanation: 'Le nœud vaut 1 mille par heure : 6 nœuds pendant une demi-heure, 3 milles.',
+        },
+        {
+          prompt: 'Le mille nautique :',
+          statements: [
+            ['vaut 1 852 m', true],
+            ['correspond à une minute de latitude', true],
+            ['vaut 1 000 m', false],
+            ['est une unité de vitesse', false],
+          ],
+          explanation: '1 mille = 1 852 m = une minute de latitude. La vitesse se mesure en nœuds.',
+        },
       ],
     },
     {
@@ -116,6 +220,28 @@ export const environnement = quizCourse({
         ['Plus le coefficient est grand, plus le marnage et les courants sont forts.', true],
         ['Le coefficient de marée va de 0 à 100.', false],
       ],
+      exam: [
+        {
+          prompt: 'Coefficient de marée de 110 :',
+          statements: [
+            ['c’est une marée de vives-eaux', true],
+            ['les courants sont forts', true],
+            ['c’est une marée de mortes-eaux', false],
+            ['le marnage est faible', false],
+          ],
+          explanation: 'Au-dessus de 70, vives-eaux : fort marnage et forts courants. En dessous, mortes-eaux.',
+        },
+        {
+          prompt: 'Le marnage est :',
+          statements: [
+            ['l’écart de hauteur entre pleine et basse mer', true],
+            ['la vitesse du courant au plus fort de la marée', false],
+            ['l’heure de la pleine mer dans le port', false],
+            ['la profondeur sous le zéro des cartes', false],
+          ],
+          explanation: 'Marnage : écart de hauteur entre pleine mer et basse mer.',
+        },
+      ],
     },
     {
       id: 'twelfths', name: 'La règle des douzièmes', visual: picto('steps', 'environnement'),
@@ -128,6 +254,28 @@ export const environnement = quizCourse({
       statements: [
         ['Selon la règle des douzièmes, la mer monte de 1/12 du marnage la première heure.', true],
         ['La mer monte de la même hauteur chaque heure.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Marnage de 6 m. Pendant la 3e heure de montée, la mer monte de :',
+          statements: [
+            ['1,50 m', true],
+            ['0,50 m', false],
+            ['1 m', false],
+            ['3 m', false],
+          ],
+          explanation: '3/12 de 6 m = 1,50 m.',
+        },
+        {
+          prompt: 'Selon la règle des douzièmes :',
+          statements: [
+            ['la mer monte de 1/12 du marnage la 1re heure', true],
+            ['elle monte le plus vite aux 3e et 4e heures', true],
+            ['elle monte de la même hauteur chaque heure', false],
+            ['elle monte le plus vite pendant la 1re heure', false],
+          ],
+          explanation: '1, 2, 3, 3, 2, 1 douzièmes : lente au début et à la fin, rapide aux 3e et 4e heures.',
+        },
       ],
     },
   ],

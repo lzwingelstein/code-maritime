@@ -8,7 +8,7 @@ const stack = (...colours: StackColour[]): Visual => ({ type: 'stack', colours }
 export const LESSONS: Lesson[] = [
   {
     id: 'navire-moteur', title: 'Navire à moteur', icon: icon('🚤'), firstKind: 'aspect',
-    plan: { cards: ['power', 'power50'], count: 8, kinds: ['aspect', 'aspect', 'identify', 'truefalse'], tip: true },
+    plan: { cards: ['power', 'power50'], count: 8, kinds: ['aspect', 'aspect', 'identify', 'truefalse'], tip: true, closing: { kinds: ['exam'], count: 2 } },
     tip: {
       emoji: '🔦', title: 'Chaque feu a son secteur',
       text: 'Chaque feu n’éclaire que d’un côté : ce que tu vois dit **sous quel angle** tu vois le navire.',
@@ -22,7 +22,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: 'voilier', title: 'Le voilier', icon: icon('⛵'), firstKind: 'identify',
-    plan: { cards: ['power', 'sail'], count: 8, kinds: ['aspect', 'identify', 'find', 'truefalse'], tip: true },
+    plan: { cards: ['power', 'sail'], count: 8, kinds: ['aspect', 'identify', 'find', 'truefalse'], tip: true, closing: { kinds: ['exam'], count: 2 } },
     tip: {
       emoji: '⛵', title: 'Pas de blanc en haut',
       text: 'Le voilier n’a **pas de feu blanc en haut**.',
@@ -34,7 +34,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: 'peche-pilote', title: 'Pêche et bateau pilote', icon: icon('🎣'), firstKind: 'identify',
-    plan: { cards: ['trawler', 'fishing', 'pilot'], count: 10, kinds: ['identify', 'meaning', 'find', 'truefalse'], tip: true },
+    plan: { cards: ['trawler', 'fishing', 'pilot'], count: 10, kinds: ['identify', 'meaning', 'find', 'truefalse'], tip: true, closing: { kinds: ['exam'], count: 2 } },
     tip: {
       emoji: '🧠', title: 'Lis de haut en bas',
       text: 'Feux visibles **sur tout l’horizon**, lus **de haut en bas** :',
@@ -47,7 +47,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: 'navires-genes', title: 'Mouillage et navires gênés', icon: icon('⚓'), firstKind: 'identify',
-    plan: { cards: ['anchor', 'nuc', 'ram', 'cbd'], count: 10, kinds: ['identify', 'meaning', 'find', 'truefalse'], tip: true },
+    plan: { cards: ['anchor', 'nuc', 'ram', 'cbd'], count: 10, kinds: ['identify', 'meaning', 'find', 'truefalse'], tip: true, closing: { kinds: ['exam'], count: 2 } },
     tip: {
       emoji: '🚨', title: 'Compte les rouges',
       text: 'Feux superposés, visibles sur tout l’horizon :',
@@ -61,7 +61,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: 'marques-jour', title: 'Marques de jour', icon: icon('☀️'), firstKind: 'dayshape',
-    plan: { cards: ['anchor', 'trawler', 'nuc', 'ram', 'cbd', 'motorsail'], count: 10, kinds: ['dayshape', 'dayfind'], tip: true },
+    plan: { cards: ['anchor', 'trawler', 'nuc', 'ram', 'cbd', 'motorsail'], count: 10, kinds: ['dayshape', 'dayfind'], tip: true, closing: { kinds: ['exam'], count: 2 } },
     tip: {
       emoji: '☀️', title: 'Les mêmes idées, en formes noires',
       text: 'De jour, des formes noires disent la même chose :',
@@ -77,7 +77,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: 'revision-navires', title: 'Révision', icon: icon('🧭'), firstKind: 'identify',
-    plan: { cards: VESSEL_IDS, count: 12, kinds: ['identify', 'find', 'aspect', 'truefalse', 'dayshape', 'dayfind', 'meaning'], review: true },
+    plan: { cards: VESSEL_IDS, count: 12, kinds: ['exam', 'exam', 'exam', 'identify', 'find', 'aspect', 'truefalse', 'dayshape', 'dayfind', 'meaning'], review: true },
   },
 ]
 

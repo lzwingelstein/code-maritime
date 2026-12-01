@@ -31,6 +31,29 @@ export const plages = quizCourse({
         ['La bande des 300 m se mesure à partir de la limite des eaux.', true],
         ['Sans bouées, on peut dépasser 5 nœuds à 200 m du rivage.', false],
       ],
+      exam: [
+        {
+          prompt: 'Je longe la plage à 200 m du rivage, sans bouée jaune en vue :',
+          statements: [
+            ['je navigue à 5 nœuds au plus', true],
+            ['je suis dans la bande des 300 m', true],
+            ['je peux dépasser 5 nœuds, faute de bouées pour la marquer', false],
+            ['la limite ne vaut que pour les scooters des mers', false],
+          ],
+          explanation: 'La bande des 300 m se compte depuis le rivage, bouées ou pas : 5 nœuds au plus.',
+        },
+        {
+          prompt: 'Cette grosse bouée sphérique jaune, seule au large de la plage :',
+          visual: mark('beach-limit'),
+          statements: [
+            ['marque la limite de la bande des 300 m', true],
+            ['est éclairée la nuit', false],
+            ['marque le bâbord d’un chenal traversier', false],
+            ['borde une zone réservée à la baignade', false],
+          ],
+          explanation: 'Sphère jaune isolée : limite de la bande des 300 m (5 nœuds), non éclairée. Très rapprochées, ces sphères bordent une zone de baignade ; le bâbord du chenal est un cylindre.',
+        },
+      ],
     },
     {
       id: 'swim-zone', name: 'Zone réservée à la baignade', visual: mark('beach-limit'),
@@ -42,6 +65,18 @@ export const plages = quizCourse({
       statements: [
         ['Un scooter des mers peut traverser une zone de baignade à 5 nœuds.', false],
         ['Une zone de baignade est interdite aux engins à moteur.', true],
+      ],
+      exam: [
+        {
+          prompt: 'Je pilote un scooter des mers. Des bouées sphériques jaunes très rapprochées entourent une zone près de la plage :',
+          statements: [
+            ['c’est une zone réservée à la baignade', true],
+            ['je n’ai pas le droit d’y entrer', true],
+            ['je peux la traverser si je reste à 5 nœuds', false],
+            ['c’est un chenal traversier pour rejoindre la plage', false],
+          ],
+          explanation: 'Bouées jaunes très rapprochées : zone réservée à la baignade, interdite à tous les engins à moteur.',
+        },
       ],
     },
     {
@@ -56,6 +91,18 @@ export const plages = quizCourse({
         ['Le chenal traversier est interdit aux baigneurs.', true],
         ['La bouée bâbord d’un chenal traversier est conique.', false],
       ],
+      exam: [
+        {
+          prompt: 'Je rejoins la plage par un chenal traversier, en venant du large. Je peux :',
+          statements: [
+            ['laisser la bouée jaune cylindrique à bâbord', true],
+            ['laisser la bouée jaune conique à tribord', true],
+            ['laisser la bouée jaune cylindrique à tribord', false],
+            ['m’y arrêter pour me baigner', false],
+          ],
+          explanation: 'Comme les latérales, mais en jaune : cylindre à bâbord, cône à tribord en venant du large. Le chenal est interdit aux baigneurs.',
+        },
+      ],
     },
     {
       id: 'beach-starboard', name: 'Tribord de chenal traversier', visual: mark('beach-starboard'),
@@ -67,6 +114,19 @@ export const plages = quizCourse({
       statements: [
         ['La bouée tribord d’un chenal traversier est jaune et conique.', true],
         ['Les bouées de chenal traversier sont rouges et vertes.', false],
+      ],
+      exam: [
+        {
+          prompt: 'En venant du large, cette bouée jaune conique :',
+          visual: mark('beach-starboard'),
+          statements: [
+            ['se laisse à tribord', true],
+            ['se laisse à bâbord', false],
+            ['marque la limite de la bande des 300 m', false],
+            ['signale une épave récente', false],
+          ],
+          explanation: 'Cône jaune : tribord d’un chenal traversier en venant du large. La limite des 300 m est une sphère.',
+        },
       ],
     },
     {
@@ -82,6 +142,18 @@ export const plages = quizCourse({
         ['En région B, la marque bâbord est conique.', false],
         ['Les marques cardinales sont les mêmes en région A et en région B.', true],
       ],
+      exam: [
+        {
+          prompt: 'Je rentre dans un port de Martinique, en région B. Je laisse :',
+          statements: [
+            ['les vertes, cylindriques, à bâbord', true],
+            ['les rouges, coniques, à tribord', true],
+            ['les marques rouges à bâbord, comme en métropole', false],
+            ['les marques coniques à bâbord', false],
+          ],
+          explanation: 'En région B, les couleurs s’inversent (vert à bâbord, rouge à tribord) mais pas les formes.',
+        },
+      ],
     },
     {
       id: 'starboard-b', name: 'Latérale tribord en région B', visual: mark('starboard-b'),
@@ -93,6 +165,18 @@ export const plages = quizCourse({
       statements: [
         ['En région B, la marque tribord est rouge et conique.', true],
         ['En région B, on laisse le rouge à bâbord en rentrant au port.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Entre la région A et la région B :',
+          statements: [
+            ['seule la couleur des latérales change', true],
+            ['les formes des latérales s’inversent', false],
+            ['les cardinales changent de couleurs', false],
+            ['les latérales changent de couleurs et de formes', false],
+          ],
+          explanation: 'La forme dit le côté partout dans le monde ; seule la couleur des latérales dépend de la région. Les cardinales ne changent pas.',
+        },
       ],
     },
     {
@@ -107,6 +191,19 @@ export const plages = quizCourse({
         ['Une bouée d’épave d’urgence a des bandes verticales bleues et jaunes.', true],
         ['Son voyant est un X jaune, comme une marque spéciale.', false],
       ],
+      exam: [
+        {
+          prompt: 'Cette bouée à bandes verticales bleues et jaunes :',
+          visual: mark('wreck'),
+          statements: [
+            ['balise une épave récente', true],
+            ['a un feu bleu et jaune alternatif', true],
+            ['a pour voyant un X jaune, comme une marque spéciale', false],
+            ['est le balisage définitif de l’épave', false],
+          ],
+          explanation: 'Bouée d’épave d’urgence : voyant en croix jaune droite, feu bleu et jaune, en attendant le balisage définitif.',
+        },
+      ],
     },
     {
       id: 'new-danger', name: 'Danger nouveau', visual: picto('alert', 'plages'),
@@ -118,6 +215,18 @@ export const plages = quizCourse({
       statements: [
         ['Un danger nouveau peut être balisé par des marques cardinales.', true],
         ['Un danger nouveau est toujours balisé par une marque spéciale jaune.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Je vois deux cardinales Nord identiques côte à côte, à feux scintillants :',
+          statements: [
+            ['elles signalent un danger nouveau grave', true],
+            ['c’est une erreur : une seule devrait y être', false],
+            ['elles annoncent un chenal préféré', false],
+            ['je passe au sud, entre elles et le danger', false],
+          ],
+          explanation: 'Un danger nouveau grave peut être balisé par une marque doublée. Une cardinale Nord se passe toujours par le nord.',
+        },
       ],
     },
   ],

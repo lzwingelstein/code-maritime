@@ -5,6 +5,8 @@
  * - progress counts finished steps, so a mistake never moves the bar back;
  * - no heart limit by default; with `hearts` set, a wrong answer costs one and none left loses the lesson.
  * Exam mode (hearts: null, retryWrong: false): no heart limit, a wrong answer is final and only counted in `errors`.
+ * Multiple-answer questions: `toggle` ticks choices; the selection and the answer are both `answerKey`s, so `check`
+ * still compares two strings, and a partial answer is wrong.
  */
 import type { AnswerLog, BaseExercise, Step, Verdict } from './types'
 
@@ -61,9 +63,34 @@ export function currentStep<E extends BaseExercise>(s: Session<E>): Step<E> | un
   return s.steps[s.index]
 }
 
+function openQuestion<E extends BaseExercise>(s: Session<E>, what: string): E {
+  const step = currentStep(s)
+  if (s.phase !== 'step' || step?.type !== 'question') throw new Error(`${what}: no open question`)
+  return step.exercise
+}
+
 export function select<E extends BaseExercise>(s: Session<E>, choiceId: string): void {
-  if (s.phase !== 'step' || currentStep(s)?.type !== 'question') throw new Error('select: no open question')
+  if (openQuestion(s, 'select').multiple) throw new Error('select: tick the choices of a multiple-answer question with toggle')
   s.selected = choiceId
+}
+
+const KEY_SEPARATOR = '+'
+
+/** Answer of a multiple-answer question: the choice ids, in a fixed order. */
+export function answerKey(ids: readonly string[]): string {
+  return [...ids].sort().join(KEY_SEPARATOR)
+}
+
+export function keyIds(key: string | null): string[] {
+  return key ? key.split(KEY_SEPARATOR) : []
+}
+
+/** Tick or untick a choice of a multiple-answer question; nothing ticked is nothing selected. */
+export function toggle<E extends BaseExercise>(s: Session<E>, choiceId: string): void {
+  if (!openQuestion(s, 'toggle').multiple) throw new Error('toggle: only for multiple-answer questions')
+  const ids = keyIds(s.selected)
+  const next = ids.includes(choiceId) ? ids.filter(id => id !== choiceId) : [...ids, choiceId]
+  s.selected = next.length ? answerKey(next) : null
 }
 
 export function check<E extends BaseExercise>(s: Session<E>, regenerate: (e: E) => E): Verdict {

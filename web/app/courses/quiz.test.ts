@@ -3,6 +3,8 @@ import { buildLesson } from '~/engine/builder'
 import { seeded } from '~/engine/random'
 import { QUIZ_COURSES } from './index'
 import { quizCourse, type QuizCard } from './quiz'
+import { keyIds } from '~/engine/session'
+import { expectWellFormedExam } from './exam-check'
 
 const card = (id: string): QuizCard => ({
   id, name: id.toUpperCase(), intro: `Intro ${id} assez longue`, visual: { type: 'emoji', char: '⚓' },
@@ -13,10 +15,19 @@ const card = (id: string): QuizCard => ({
   statements: [[`${id} vrai`, true], [`${id} faux`, false]],
 })
 
+const examOn = (id: string): QuizCard => ({
+  ...card(id),
+  exam: [{ prompt: `Exam ${id}`, explanation: 'Car.', statements: [['v1', true], ['v2', true], ['f1', false], ['f2', false]] }],
+})
+
 const demo = quizCourse({
   id: 'demo', unit: 'U', title: 'Demo', badge: 'Nouveau', heading: 'Demo',
-  cards: [card('a'), card('b')],
-  lessons: [{ id: 'demo-1', title: 'L1', icon: { type: 'emoji', char: '⚓' }, cards: ['a', 'b'], count: 6 }],
+  cards: [examOn('a'), card('b')],
+  lessons: [
+    { id: 'demo-1', title: 'L1', icon: { type: 'emoji', char: '⚓' }, cards: ['a', 'b'], count: 6 },
+    { id: 'demo-2', title: 'L2', icon: { type: 'emoji', char: '⚓' }, cards: ['b'], count: 4 },
+    { id: 'demo-r', title: 'R', icon: { type: 'emoji', char: '⚓' }, cards: ['a', 'b'], count: 6, review: true },
+  ],
 })
 
 describe('quiz course factory', () => {
@@ -41,6 +52,22 @@ describe('quiz course factory', () => {
   it('uses the authored explanation, or the card intro', () => {
     expect(generate('a', 'qcm', rng, 1)!.explanation).toBe('Parce que A.')
     expect(generate('a', 'qcm', rng, 0)!.explanation).toBe('Intro a assez longue')
+  })
+
+  it('asks exam-format questions on cards that have some', () => {
+    const e = generate('a', 'exam', rng)!
+    expect(e.multiple).toBe(true)
+    expect(e.choices).toHaveLength(4)
+    expect(keyIds(e.answer)).toHaveLength(2)
+    expect(generate('b', 'exam', rng)).toBeNull()
+  })
+
+  it('ends a lesson with exam-format questions when its cards have some, and mixes them into the review', () => {
+    expect(demo.lessons[0]!.plan.closing).toEqual({ kinds: ['exam'], count: 1 })
+    expect(demo.lessons[1]!.plan.closing).toBeUndefined()
+    expect(demo.lessons[2]!.plan.closing).toBeUndefined()
+    expect(demo.lessons[2]!.plan.kinds).toContain('exam')
+    expect(demo.lessons[1]!.plan.kinds).not.toContain('exam')
   })
 
   it('also asks true/false, and nothing else', () => {
@@ -68,6 +95,7 @@ describe('authored content of every quiz course', () => {
           }
           expect(c.statements.length).toBeGreaterThanOrEqual(2)
           expect(new Set(c.statements.map(s => s[1])).size).toBe(2)
+          for (const q of c.exam ?? []) expectWellFormedExam(q, course.lessons.map(l => l.id))
         })
       }
       it('the heading above a question never gives the answer away', () => {

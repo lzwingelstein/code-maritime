@@ -53,6 +53,19 @@ export const signaux = quizCourse({
         { prompt: 'Je viens sur tribord. Quel signal fais-je entendre ?', answer: '1 son bref', wrong: ['2 sons brefs', '3 sons brefs', '1 son prolongé'] },
       ],
       statements: [['Un son bref signifie : je viens sur tribord.', true], ['Un son bref dure de 4 à 6 secondes.', false]],
+      exam: [
+        {
+          prompt: 'J’entends ce signal d’un navire à moteur en vue :',
+          visual: horn(undefined, S),
+          statements: [
+            ['il vient sur tribord', true],
+            ['il vient sur bâbord', false],
+            ['il bat en arrière', false],
+            ['il doute de mes intentions', false],
+          ],
+          explanation: '1 son bref : je viens sur tribord. 2 brefs : bâbord ; 3 brefs : je bats en arrière.',
+        },
+      ],
     },
     {
       id: 'sound-port', name: '2 sons brefs', visual: horn(undefined, S, S),
@@ -62,6 +75,18 @@ export const signaux = quizCourse({
         { prompt: 'Je viens sur bâbord. Quel signal fais-je entendre ?', answer: '2 sons brefs', wrong: ['1 son bref', '3 sons brefs', '2 sons prolongés'] },
       ],
       statements: [['Deux sons brefs signifient : je viens sur bâbord.', true], ['Deux sons brefs signifient : je viens sur tribord.', false]],
+      exam: [
+        {
+          prompt: 'Je suis à moteur, un autre navire en vue, et je viens sur bâbord :',
+          statements: [
+            ['j’émets 2 sons brefs', true],
+            ['j’émets 1 son bref', false],
+            ['j’émets 2 sons prolongés', false],
+            ['je manœuvre sans rien signaler', false],
+          ],
+          explanation: 'Entre navires en vue, la manœuvre s’annonce : 2 sons brefs pour venir sur bâbord.',
+        },
+      ],
     },
     {
       id: 'sound-astern', name: '3 sons brefs', visual: horn(undefined, S, S, S),
@@ -71,6 +96,19 @@ export const signaux = quizCourse({
         { prompt: 'Je bats en arrière. Quel signal fais-je entendre ?', answer: '3 sons brefs', wrong: ['2 sons brefs', '5 sons brefs', '1 son prolongé'] },
       ],
       statements: [['Trois sons brefs signifient : je bats en arrière.', true], ['Trois sons brefs signifient : je suis en détresse.', false]],
+      exam: [
+        {
+          prompt: 'J’entends ce signal d’un navire en vue :',
+          visual: horn(undefined, S, S, S),
+          statements: [
+            ['il met sa machine en arrière', true],
+            ['il est en détresse et demande de l’aide', false],
+            ['il vient sur bâbord', false],
+            ['il me demande de m’écarter', false],
+          ],
+          explanation: '3 sons brefs : je bats en arrière. Ce n’est pas un signal de détresse.',
+        },
+      ],
     },
     {
       id: 'sound-doubt', name: 'Au moins 5 sons brefs', visual: horn(undefined, S, S, S, S, S),
@@ -80,6 +118,19 @@ export const signaux = quizCourse({
         { prompt: 'Je ne comprends pas ce que fait l’autre navire. Quel signal fais-je ?', answer: 'Au moins 5 sons brefs et rapides', wrong: ['3 sons brefs', '1 son prolongé', '2 sons prolongés'] },
       ],
       statements: [['Au moins cinq sons brefs rapides expriment un doute sur les intentions de l’autre navire.', true], ['Cinq sons brefs sont un signal de détresse.', false]],
+      exam: [
+        {
+          prompt: 'Un navire qui vient vers moi émet ce signal :',
+          visual: horn(undefined, S, S, S, S, S),
+          statements: [
+            ['il doute de mes intentions', true],
+            ['il m’annonce qu’il vient sur tribord', false],
+            ['il est en détresse', false],
+            ['il me demande de passer devant lui', false],
+          ],
+          explanation: 'Au moins 5 sons brefs et rapides : doute sur les intentions de l’autre, ou sur sa manœuvre pour éviter l’abordage.',
+        },
+      ],
     },
     {
       id: 'sound-bend', name: '1 son prolongé (coude)', visual: horn(undefined, L),
@@ -89,6 +140,18 @@ export const signaux = quizCourse({
         { prompt: 'J’entends 1 son prolongé de l’autre côté d’un coude. Je réponds par…', answer: '1 son prolongé', wrong: ['1 son bref', '5 sons brefs', 'Rien'] },
       ],
       statements: [['Un son prolongé dure de 4 à 6 secondes.', true], ['À l’approche d’un coude sans visibilité, on émet 3 sons brefs.', false]],
+      exam: [
+        {
+          prompt: 'En chenal, j’approche d’un coude qui cache la vue :',
+          statements: [
+            ['j’émets 1 son prolongé', true],
+            ['un navire caché derrière me répond pareil', true],
+            ['j’émets 3 sons brefs pour prévenir les autres', false],
+            ['je ralentis sans émettre de signal sonore', false],
+          ],
+          explanation: 'Devant un coude : 1 son prolongé (4 à 6 s) ; un navire de l’autre côté répond par 1 son prolongé.',
+        },
+      ],
     },
     {
       id: 'sound-overtake', name: 'Dépasser en chenal étroit', visual: horn(undefined, L, L, S),
@@ -99,6 +162,19 @@ export const signaux = quizCourse({
         { prompt: 'On me demande de me dépasser et j’accepte. Ce signal…', visual: horn(undefined, L, S, L, S), answer: 'Est le bon : prolongé, bref, prolongé, bref', wrong: ['Est faux : il faut 2 sons brefs', 'Est faux : il faut 1 son prolongé'] },
       ],
       statements: [['Deux prolongés et un bref : je veux vous dépasser par tribord.', true], ['Le navire dépassé accepte par trois sons brefs.', false]],
+      exam: [
+        {
+          prompt: 'En chenal étroit, le navire qui me suit émet ce signal :',
+          visual: horn(undefined, L, L, S, S),
+          statements: [
+            ['il veut me dépasser par bâbord', true],
+            ['j’accepte par prolongé, bref, prolongé, bref', true],
+            ['il veut me dépasser par tribord, sur ma droite', false],
+            ['il me demande de m’arrêter pour le laisser passer', false],
+          ],
+          explanation: '2 prolongés + 2 brefs : dépassement par bâbord (+ 1 bref : par tribord). On accepte par prolongé, bref, prolongé, bref.',
+        },
+      ],
     },
     {
       id: 'fog-power', name: 'Brume : navire à moteur faisant route', visual: horn('toutes les 2 min au plus', L),
@@ -108,6 +184,18 @@ export const signaux = quizCourse({
         { prompt: 'Par brume, un navire à moteur qui avance émet…', answer: '1 son prolongé toutes les 2 minutes', wrong: ['2 sons prolongés toutes les 2 minutes', '1 prolongé et 2 brefs toutes les 2 minutes', 'Un coup de cloche chaque minute'] },
       ],
       statements: [['Les signaux de brume s’emploient de jour comme de nuit.', true], ['Par brume, un navire à moteur qui avance émet 1 son bref par minute.', false]],
+      exam: [
+        {
+          prompt: 'Dans la brume, mon bateau à moteur avance. J’émets :',
+          statements: [
+            ['1 son prolongé, toutes les 2 min au plus', true],
+            ['2 sons prolongés, toutes les 2 min au plus', false],
+            ['1 prolongé et 2 brefs, toutes les 2 min au plus', false],
+            ['rien de jour : ces signaux ne servent que la nuit', false],
+          ],
+          explanation: 'À moteur, avec de l’erre : 1 prolongé toutes les 2 minutes au plus, de jour comme de nuit.',
+        },
+      ],
     },
     {
       id: 'fog-stopped', name: 'Brume : navire à moteur stoppé', visual: horn('toutes les 2 min au plus', L, L),
@@ -117,6 +205,19 @@ export const signaux = quizCourse({
         { prompt: 'Par brume, mon bateau à moteur est stoppé, sans erre. J’émets…', answer: '2 sons prolongés toutes les 2 minutes', wrong: ['1 son prolongé toutes les 2 minutes', '1 prolongé et 2 brefs toutes les 2 minutes', 'Un coup de cloche chaque minute'] },
       ],
       statements: [['Deux sons prolongés par brume : navire à moteur stoppé, sans erre.', true], ['Deux sons prolongés par brume : navire au mouillage.', false]],
+      exam: [
+        {
+          prompt: 'Dans la brume, j’entends ce signal toutes les 2 minutes :',
+          visual: horn('toutes les 2 min au plus', L, L),
+          statements: [
+            ['un navire à moteur stoppé, sans erre', true],
+            ['un navire au mouillage, ancre au fond', false],
+            ['un voilier qui fait route sous voiles', false],
+            ['un navire à moteur qui fait route', false],
+          ],
+          explanation: '2 prolongés : navire à moteur stoppé, sans erre. Au mouillage, c’est la cloche.',
+        },
+      ],
     },
     {
       id: 'fog-restricted', name: 'Brume : voilier, pêcheur, navire gêné', visual: horn('toutes les 2 min au plus', L, S, S),
@@ -126,6 +227,18 @@ export const signaux = quizCourse({
         { prompt: 'Par brume, un voilier émet…', answer: '1 son prolongé suivi de 2 brefs', wrong: ['1 son prolongé', '2 sons prolongés', '3 sons brefs'] },
       ],
       statements: [['Par brume, un voilier émet 1 prolongé et 2 brefs.', true], ['Par brume, un voilier n’émet aucun signal.', false]],
+      exam: [
+        {
+          prompt: 'Dans la brume, j’entends 1 prolongé suivi de 2 brefs. Ce peut être :',
+          statements: [
+            ['un voilier', true],
+            ['un navire en pêche', true],
+            ['un navire à moteur qui avance', false],
+            ['un navire au mouillage', false],
+          ],
+          explanation: '1 prolongé + 2 brefs : voilier, pêcheur, non maître, capacité restreinte, tirant d’eau, remorqueur ou pousseur.',
+        },
+      ],
     },
     {
       id: 'fog-anchor', name: 'Brume : navire au mouillage', visual: horn('chaque minute', 'bell'),
@@ -135,6 +248,18 @@ export const signaux = quizCourse({
         { prompt: 'Un bateau de moins de 12 m au mouillage dans la brume…', answer: 'Peut faire un autre signal sonore efficace', wrong: ['N’a besoin d’aucun signal', 'Doit sonner 3 sons brefs'] },
       ],
       statements: [['Au mouillage par brume, on sonne la cloche environ 5 secondes chaque minute.', true], ['Au mouillage par brume, on émet un son prolongé toutes les 2 minutes.', false]],
+      exam: [
+        {
+          prompt: 'Au mouillage dans la brume, à bord de mon voilier de 8 m :',
+          statements: [
+            ['je peux faire tout autre signal sonore efficace', true],
+            ['je n’ai besoin d’aucun signal, je suis arrêté', false],
+            ['j’émets 1 prolongé et 2 brefs chaque minute', false],
+            ['j’émets 3 sons brefs toutes les 2 minutes', false],
+          ],
+          explanation: 'Au mouillage : cloche environ 5 s chaque minute ; sous 12 m, tout autre signal sonore efficace convient.',
+        },
+      ],
     },
     {
       id: 'distress-visual', name: 'Signaux de détresse visuels', visual: picto('flare', 'signaux'),
@@ -145,6 +270,28 @@ export const signaux = quizCourse({
         { prompt: 'De quelle couleur est une fusée à parachute de détresse ?', answer: 'Rouge', wrong: ['Verte', 'Blanche', 'Bleue'] },
       ],
       statements: [['Un signal fumigène orange est un signal de détresse.', true], ['On peut tirer une fusée de détresse pour saluer un autre bateau.', false]],
+      exam: [
+        {
+          prompt: 'Sont des signaux de détresse :',
+          statements: [
+            ['un fumigène orange', true],
+            ['lever et abaisser lentement les bras tendus', true],
+            ['un fumigène blanc, tiré vers le ciel', false],
+            ['agiter un bras au-dessus de la tête', false],
+          ],
+          explanation: 'Détresse : fumigène orange, bras tendus levés et abaissés, fusée ou feu à main rouge, flammes, N sur C…',
+        },
+        {
+          prompt: 'De nuit, je veux signaler une détresse :',
+          statements: [
+            ['je tire une fusée à parachute rouge', true],
+            ['je tire une fusée verte, bien visible la nuit', false],
+            ['j’allume mon feu de mouillage et j’attends', false],
+            ['j’émets 3 sons brefs à la corne de brume', false],
+          ],
+          explanation: 'La fusée de détresse est rouge, à parachute ou à main. On ne s’en sert qu’en vraie détresse.',
+        },
+      ],
     },
     {
       id: 'distress-sound-radio', name: 'Détresse : son et radio', visual: picto('sos', 'signaux'),
@@ -155,12 +302,47 @@ export const signaux = quizCourse({
         { prompt: 'L’alerte de détresse ASN se déclenche en VHF sur…', answer: 'Le canal 70', wrong: ['Le canal 16', 'Le canal 9', 'Le canal 72'] },
       ],
       statements: [['SOS en Morse est un signal de détresse.', true], ['Cinq sons brefs sont un signal de détresse.', false]],
+      exam: [
+        {
+          prompt: 'Sont aussi des signaux de détresse :',
+          statements: [
+            ['SOS en Morse', true],
+            ['un son continu de l’appareil de brume', true],
+            ['5 sons brefs à la corne de brume', false],
+            ['« PAN PAN » répété à la radio', false],
+          ],
+          explanation: 'Détresse : son continu, coups de canon, SOS, MAYDAY, alerte ASN, radiobalise. 5 brefs, c’est un doute.',
+        },
+        {
+          prompt: 'Je déclenche une alerte de détresse ASN :',
+          statements: [
+            ['elle part sur le canal 70', true],
+            ['elle part sur le canal 16', false],
+            ['elle part sur le canal 9', false],
+            ['je dois d’abord dire « SÉCURITÉ »', false],
+          ],
+          explanation: 'L’alerte de détresse ASN part sur le canal 70.',
+        },
+      ],
     },
     {
       id: 'port-emergency', name: '3 feux rouges à éclats', visual: port(['red', 'red', 'red'], { flashing: true }),
       intro: 'À l’entrée d’un port, **3 feux rouges à éclats** : **danger grave**, tous les navires **s’arrêtent** ou se déroutent selon les instructions.',
       questions: [{ prompt: 'Que signifient ces feux ?', visual: port(['red', 'red', 'red'], { flashing: true }), answer: PORT.emergency, wrong: others(PORT.emergency, PORT) }, { prompt: 'Le seul signal portuaire à éclats signifie…', answer: 'Un danger grave', wrong: ['Une entrée autorisée', 'Un trafic à sens unique'] }],
       statements: [['Trois feux rouges à éclats signalent un danger grave.', true], ['Trois feux rouges à éclats autorisent les petits bateaux à passer.', false]],
+      exam: [
+        {
+          prompt: 'À l’entrée du port, ces feux :',
+          visual: port(['red', 'red', 'red'], { flashing: true }),
+          statements: [
+            ['signalent un danger grave', true],
+            ['imposent de s’arrêter ou de suivre les ordres', true],
+            ['laissent entrer les petits bateaux seulement', false],
+            ['annoncent un trafic à sens unique dans le chenal', false],
+          ],
+          explanation: '3 feux rouges à éclats, le seul signal à éclats : danger grave, tout le monde s’arrête ou suit les instructions.',
+        },
+      ],
     },
     {
       id: 'port-closed', name: '3 feux rouges fixes', visual: port(['red', 'red', 'red']),
@@ -170,6 +352,19 @@ export const signaux = quizCourse({
         { prompt: 'Avec un feu jaune à gauche, ces feux signifient…', visual: port(['red', 'red', 'red'], { exemption: true }), answer: 'Seuls les navires qui naviguent hors du chenal principal peuvent passer', wrong: ['Personne ne passe', 'Tout le monde passe', 'Danger grave'] },
       ],
       statements: [['Trois feux rouges fixes : interdiction de passer.', true], ['Un feu jaune à gauche annule l’interdiction pour tous les navires.', false]],
+      exam: [
+        {
+          prompt: 'À l’entrée du port, ces feux, avec un feu jaune à gauche :',
+          visual: port(['red', 'red', 'red'], { exemption: true }),
+          statements: [
+            ['passage possible hors du chenal principal', true],
+            ['personne ne peut passer, même hors du chenal', false],
+            ['l’interdiction est levée pour tous', false],
+            ['un danger grave impose de s’arrêter', false],
+          ],
+          explanation: '3 rouges : interdit. Le feu jaune à gauche fait une exception pour qui navigue hors du chenal principal.',
+        },
+      ],
     },
     {
       id: 'port-green', name: '3 feux verts', visual: port(['green', 'green', 'green']),
@@ -179,6 +374,19 @@ export const signaux = quizCourse({
         { prompt: 'Que signifient ces feux ?', visual: port(['green', 'green', 'white']), answer: PORT.twoWay, wrong: others(PORT.twoWay, PORT) },
       ],
       statements: [['Trois feux verts : passage autorisé, trafic à sens unique.', true], ['Vert, vert, blanc : passage interdit.', false]],
+      exam: [
+        {
+          prompt: 'À l’entrée du port, ces feux :',
+          visual: port(['green', 'green', 'white']),
+          statements: [
+            ['autorisent le passage', true],
+            ['annoncent un trafic à double sens', true],
+            ['annoncent un trafic à sens unique', false],
+            ['imposent d’attendre une instruction', false],
+          ],
+          explanation: 'Vert, vert, blanc : passage autorisé à double sens. 3 verts : sens unique.',
+        },
+      ],
     },
     {
       id: 'port-orders', name: 'Vert, blanc, vert', visual: port(['green', 'white', 'green']),
@@ -186,6 +394,19 @@ export const signaux = quizCourse({
       questions: [{ prompt: 'Que signifient ces feux ?', visual: port(['green', 'white', 'green']), answer: PORT.orders, wrong: others(PORT.orders, PORT) },
         { prompt: 'Devant vert, blanc, vert à l’entrée du port, je…', answer: 'Demande l’autorisation, souvent par VHF', wrong: ['Entre librement', 'Fais demi-tour définitivement'] }],
       statements: [['Vert, blanc, vert : on attend l’autorisation de passer.', true], ['Vert, blanc, vert : trafic à double sens, on passe librement.', false]],
+      exam: [
+        {
+          prompt: 'À l’entrée du port, ces feux :',
+          visual: port(['green', 'white', 'green']),
+          statements: [
+            ['je n’entre que sur instruction', true],
+            ['j’entre librement, trafic à double sens', false],
+            ['le port est fermé pour la journée', false],
+            ['un danger grave impose de s’arrêter', false],
+          ],
+          explanation: 'Vert, blanc, vert : passage sur instruction, souvent demandée par VHF à la capitainerie.',
+        },
+      ],
     },
     {
       id: 'wind-warning', name: 'Avis de vent fort', visual: picto('wind', 'signaux'),
@@ -195,6 +416,18 @@ export const signaux = quizCourse({
         { prompt: 'Le feu d’avis de vent fort fonctionne…', answer: 'De jour seulement', wrong: ['De nuit seulement', 'Jour et nuit'] },
       ],
       statements: [['Le feu d’avis de vent fort est un feu blanc scintillant visible de jour.', true], ['Le feu d’avis de vent fort s’allume au-dessus de force 3.', false]],
+      exam: [
+        {
+          prompt: 'De jour, un feu blanc scintillant s’allume à la sortie du port :',
+          statements: [
+            ['un vent de force 6 ou plus est observé ou prévu', true],
+            ['ce feu s’allume aussi la nuit', false],
+            ['l’entrée du port est interdite', false],
+            ['un vent de force 3 est prévu', false],
+          ],
+          explanation: 'Feu d’avis de vent fort : blanc scintillant, de jour seulement, force 6 ou plus observée ou prévue.',
+        },
+      ],
     },
   ],
   lessons: [

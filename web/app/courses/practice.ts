@@ -51,8 +51,11 @@ export function buildPractice(
   const steps: Step<CourseExercise>[] = []
   const seen = new Set<string>()
   let last: string | null = null
-  let guard = total * 50
+  const attempts = total * 50
+  let guard = attempts
   while (steps.length < total && guard-- > 0) {
+    // Past half the attempts, a few heavy cards have used up their questions: let them repeat rather than end short.
+    const fresh = guard > attempts / 2
     const cardId = pickWeighted(cards.filter(c => c !== last), weight, rng)
     const { generate, kinds } = sources.get(cardId)!
     for (const kind of shuffle(kinds, rng)) {
@@ -60,7 +63,7 @@ export function buildPractice(
       if (!exercise) continue
       const key = `${cardId}|${exercise.prompt}`
       // The same question may come back only once every card has been asked.
-      if (seen.has(key) && seen.size < cards.length * 2) continue
+      if (fresh && seen.has(key) && seen.size < cards.length * 2) continue
       seen.add(key)
       steps.push({ type: 'question', exercise, isRetry: false })
       last = cardId

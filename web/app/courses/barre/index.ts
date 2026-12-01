@@ -32,6 +32,19 @@ export const barre = quizCourse({
         ['Un navire à moteur qui voit un autre navire à moteur sur son tribord doit s’écarter.', true],
         ['Pour s’écarter, il vaut mieux couper la route devant l’autre navire.', false],
       ],
+      exam: [
+        {
+          prompt: 'Deux navires à moteur : il arrive sur ma droite. Je dois :',
+          visual: scene('power', 'power', 60, 270),
+          statements: [
+            ['m’écarter de sa route', true],
+            ['passer derrière lui', true],
+            ['garder mon cap et ma vitesse, je suis à moteur aussi', false],
+            ['accélérer pour passer devant lui', false],
+          ],
+          explanation: 'Celui qui voit l’autre sur son tribord s’écarte, en passant derrière lui plutôt que devant.',
+        },
+      ],
     },
     {
       id: 'crossing-port', name: 'Il arrive sur ma gauche', visual: scene('power', 'power', 300, 90),
@@ -46,6 +59,30 @@ export const barre = quizCourse({
         ['Le navire privilégié doit garder son cap et sa vitesse.', true],
         ['Le navire privilégié n’a jamais le droit de manœuvrer.', false],
       ],
+      exam: [
+        {
+          prompt: 'Deux navires à moteur : il arrive sur ma gauche.',
+          visual: scene('power', 'power', 300, 90),
+          statements: [
+            ['C’est à lui de s’écarter.', true],
+            ['Je garde mon cap et ma vitesse en le surveillant.', true],
+            ['Je viens sur bâbord pour l’éviter.', false],
+            ['Je m’arrête pour le laisser passer.', false],
+          ],
+          explanation: 'Il me voit sur son tribord : c’est lui qui s’écarte. Je reste prévisible : même cap, même vitesse.',
+        },
+        {
+          prompt: 'Il arrive sur ma gauche, ne manœuvre pas, et le risque d’abordage grandit :',
+          visual: scene('power', 'power', 320, 110),
+          statements: [
+            ['je peux manœuvrer seul pour l’éviter', true],
+            ['je garde mon cap jusqu’au bout, j’ai la priorité', false],
+            ['je viens sur bâbord, vers lui', false],
+            ['j’attends qu’il manœuvre, c’est son rôle', false],
+          ],
+          explanation: 'Le privilégié peut agir seul quand l’autre ne fait rien, mais sans venir sur bâbord vers un navire à bâbord.',
+        },
+      ],
     },
     {
       id: 'give-way-manner', name: 'Comment s’écarter', visual: picto('turn', 'barre'),
@@ -58,6 +95,18 @@ export const barre = quizCourse({
         ['Une manœuvre d’évitement doit être nette pour que l’autre la voie.', true],
         ['Le navire privilégié reste sans rien faire, même si l’abordage devient inévitable.', false],
       ],
+      exam: [
+        {
+          prompt: 'Je dois m’écarter d’un autre navire. Ma manœuvre doit être :',
+          statements: [
+            ['faite tôt', true],
+            ['franche, pour que l’autre la voie', true],
+            ['faite au dernier moment', false],
+            ['faite par petites touches pour ne pas le gêner', false],
+          ],
+          explanation: 'Tôt et franchement, pour passer largement : une petite correction ne se voit pas.',
+        },
+      ],
     },
     {
       id: 'head-on', name: 'Face à face', visual: scene('power', 'power', 0, 180),
@@ -69,6 +118,19 @@ export const barre = quizCourse({
       statements: [
         ['Face à face, les deux navires à moteur viennent sur tribord.', true],
         ['Face à face, on se croise tribord contre tribord.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Deux navires à moteur se font face :',
+          visual: scene('power', 'power', 0, 180),
+          statements: [
+            ['chacun vient sur tribord', true],
+            ['chacun vient sur bâbord', false],
+            ['seul le plus petit manœuvre', false],
+            ['ils se croisent tribord contre tribord', false],
+          ],
+          explanation: 'Face à face, les deux viennent sur tribord et se croisent bâbord contre bâbord.',
+        },
       ],
     },
     {
@@ -83,6 +145,19 @@ export const barre = quizCourse({
         ['Un voilier qui rattrape un navire à moteur doit s’écarter.', true],
         ['Le rattrapant devient privilégié dès qu’il arrive par le travers de l’autre.', false],
       ],
+      exam: [
+        {
+          prompt: 'Je suis un voilier et je rattrape ce navire à moteur :',
+          visual: scene('sail', 'power', 0, 0),
+          statements: [
+            ['je dois m’écarter jusqu’à être dégagé', true],
+            ['il doit s’écarter, je suis à la voile', false],
+            ['je deviens privilégié une fois à son travers', false],
+            ['le plus rapide des deux est privilégié', false],
+          ],
+          explanation: 'Le rattrapant s’écarte, même un voilier, et le reste jusqu’à être dégagé.',
+        },
+      ],
     },
     {
       id: 'hierarchy-power', name: 'Le navire à moteur s’écarte', visual: scene('power', 'sail', 300, 90),
@@ -96,6 +171,19 @@ export const barre = quizCourse({
         ['Un navire à moteur doit s’écarter d’un voilier, même si le voilier arrive de bâbord.', true],
         ['Un chalutier en pêche doit s’écarter d’un navire à moteur.', false],
       ],
+      exam: [
+        {
+          prompt: 'Je suis à moteur. Ce navire en pêche arrive sur ma gauche :',
+          visual: scene('power', 'fishing', 320, 100),
+          statements: [
+            ['je dois m’écarter', true],
+            ['il doit s’écarter, il vient de ma gauche', false],
+            ['je garde mon cap et ma vitesse', false],
+            ['le plus petit des deux s’écarte', false],
+          ],
+          explanation: 'Un navire à moteur s’écarte d’un navire en pêche, d’où qu’il vienne (sauf s’il le rattrape ou en chenal étroit).',
+        },
+      ],
     },
     {
       id: 'hierarchy-sail', name: 'Qui passe avant le voilier', visual: scene('sail', 'fishing', 60, 270),
@@ -108,6 +196,18 @@ export const barre = quizCourse({
       statements: [
         ['Un voilier doit s’écarter d’un chalutier en pêche.', true],
         ['Un navire non maître de sa manœuvre doit s’écarter d’un voilier.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Je navigue à la voile. Je dois m’écarter :',
+          statements: [
+            ['d’un chalutier en pêche', true],
+            ['d’un navire non maître de sa manœuvre', true],
+            ['d’un navire à moteur qui croise ma route', false],
+            ['de tout navire qui vient de ma droite', false],
+          ],
+          explanation: 'Le voilier s’écarte des navires en pêche, à capacité de manœuvre restreinte et non maîtres de leur manœuvre ; le navire à moteur s’écarte du voilier.',
+        },
       ],
     },
     {
@@ -123,6 +223,19 @@ export const barre = quizCourse({
         ['Un voilier qui reçoit le vent de bâbord s’écarte d’un voilier qui le reçoit de tribord.', true],
         ['Entre deux voiliers, celui qui vient de droite est toujours privilégié.', false],
       ],
+      exam: [
+        {
+          prompt: 'Deux voiliers : je reçois le vent de bâbord, lui de tribord.',
+          visual: scene('sail', 'sail', 50, 240, { wind: 300 }),
+          statements: [
+            ['Je suis bâbord amures.', true],
+            ['Je dois m’écarter.', true],
+            ['C’est à lui de s’écarter.', false],
+            ['Le plus rapide s’écarte.', false],
+          ],
+          explanation: 'Vents de bords différents : celui qui reçoit le vent de bâbord (bâbord amures) s’écarte.',
+        },
+      ],
     },
     {
       id: 'sail-windward', name: 'Deux voiliers, même bord', visual: scene('sail', 'sail', 290, 20, { wind: 270 }),
@@ -136,6 +249,19 @@ export const barre = quizCourse({
         ['Même bord de vent : le voilier au vent s’écarte.', true],
         ['Même bord de vent : le voilier sous le vent s’écarte.', false],
       ],
+      exam: [
+        {
+          prompt: 'Deux voiliers, même bord de vent : je suis plus près du vent que lui.',
+          visual: scene('sail', 'sail', 70, 340, { wind: 270 }),
+          statements: [
+            ['Je dois m’écarter.', true],
+            ['Il doit s’écarter, il est sous le vent.', false],
+            ['Le plus grand des deux s’écarte.', false],
+            ['Celui qui vient de droite est privilégié.', false],
+          ],
+          explanation: 'Même bord de vent : le voilier au vent (ici moi) s’écarte de celui qui est sous le vent.',
+        },
+      ],
     },
     {
       id: 'narrow-channel', name: 'Chenal étroit', visual: scene('sail', 'big', 0, 180, { channel: true }),
@@ -148,6 +274,19 @@ export const barre = quizCourse({
         ['Dans un chenal étroit, un voilier ne doit pas gêner un grand navire qui ne peut naviguer que dans ce chenal.', true],
         ['Un voilier est toujours privilégié dans un chenal étroit.', false],
       ],
+      exam: [
+        {
+          prompt: 'Je suis un voilier de 9 m dans ce chenal étroit. Le cargo ne peut naviguer que dans le chenal :',
+          visual: scene('sail', 'big', 0, 180, { channel: true }),
+          statements: [
+            ['je ne dois pas gêner le cargo', true],
+            ['je serre le bord situé sur mon tribord', true],
+            ['le cargo doit s’écarter, je suis à la voile', false],
+            ['je navigue au milieu du chenal, là où c’est profond', false],
+          ],
+          explanation: 'En chenal étroit, voiliers et navires de moins de 20 m ne gênent pas celui qui ne peut naviguer que dans le chenal. On serre le bord tribord.',
+        },
+      ],
     },
     {
       id: 'tss', name: 'Dispositif de séparation du trafic', visual: picto('lanes', 'barre'),
@@ -159,6 +298,18 @@ export const barre = quizCourse({
       statements: [
         ['On traverse un dispositif de séparation du trafic à peu près perpendiculairement.', true],
         ['On peut naviguer à contre-sens dans une voie de circulation si elle est vide.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Je dois traverser un dispositif de séparation du trafic :',
+          statements: [
+            ['je le coupe à peu près perpendiculairement', true],
+            ['je le traverse en suivant la ligne de séparation', false],
+            ['je le traverse en biais, dans le sens du courant', false],
+            ['je peux le remonter à contre-sens s’il est vide', false],
+          ],
+          explanation: 'On traverse un rail à peu près perpendiculairement, et on ne navigue jamais à contre-sens dans une voie.',
+        },
       ],
     },
   ],

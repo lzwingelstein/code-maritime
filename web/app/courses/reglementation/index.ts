@@ -26,6 +26,28 @@ export const reglementation = quizCourse({
         ['Le permis côtier permet de naviguer de nuit.', true],
         ['Le permis côtier limite la puissance du moteur à 100 ch.', false],
       ],
+      exam: [
+        {
+          prompt: 'Avec mon permis option côtière :',
+          statements: [
+            ['je peux naviguer de nuit', true],
+            ['je vais jusqu’à 6 milles d’un abri', true],
+            ['je suis limité à 100 ch', false],
+            ['je vais jusqu’à 12 milles de la côte', false],
+          ],
+          explanation: 'Côtier : jusqu’à 6 milles d’un abri, de jour comme de nuit, sans limite de puissance.',
+        },
+        {
+          prompt: 'Le permis plaisance est obligatoire :',
+          statements: [
+            ['au-delà de 4,5 kW (6 ch)', true],
+            ['pour un voilier sans moteur', false],
+            ['seulement au-delà de 2 milles', false],
+            ['seulement pour naviguer de nuit', false],
+          ],
+          explanation: 'Obligatoire pour un bateau à moteur de plus de 4,5 kW (6 ch), dès 16 ans.',
+        },
+      ],
     },
     {
       id: 'papers', name: 'Les papiers du bord', visual: picto('document', 'reglementation'),
@@ -38,6 +60,18 @@ export const reglementation = quizCourse({
         ['Le certificat d’enregistrement est le titre de navigation du bateau.', true],
         ['Un acte de francisation délivré avant 2022 n’est plus valable du tout.', false],
       ],
+      exam: [
+        {
+          prompt: 'Mon bateau a toujours son acte de francisation de 2015 :',
+          statements: [
+            ['il reste valable', true],
+            ['il est périmé depuis 2022', false],
+            ['il remplace mon permis', false],
+            ['il faut aussi une carte grise', false],
+          ],
+          explanation: 'Le certificat d’enregistrement remplace depuis 2022 l’acte de francisation, mais les anciens titres restent valables.',
+        },
+      ],
     },
     {
       id: 'skipper', name: 'Le chef de bord', visual: picto('captain', 'reglementation'),
@@ -49,6 +83,18 @@ export const reglementation = quizCourse({
       statements: [
         ['Le chef de bord peut voir sa responsabilité pénale engagée.', true],
         ['Le chef de bord n’est pas responsable de ses passagers.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Le chef de bord :',
+          statements: [
+            ['est responsable des personnes à bord', true],
+            ['peut voir sa responsabilité pénale engagée', true],
+            ['laisse chaque passager responsable de lui-même', false],
+            ['n’a pas à vérifier la météo si le loueur l’a fait', false],
+          ],
+          explanation: 'Le chef de bord répond du bateau et des personnes, au civil comme au pénal ; il prépare lui-même la sortie.',
+        },
       ],
     },
     {
@@ -63,6 +109,28 @@ export const reglementation = quizCourse({
         ['Un bateau de catégorie B est conçu pour un vent jusqu’à force 8.', true],
         ['La catégorie D convient à la haute mer.', false],
       ],
+      exam: [
+        {
+          prompt: 'Mon bateau est de catégorie C. Il est conçu pour :',
+          statements: [
+            ['un vent jusqu’à force 6', true],
+            ['des vagues jusqu’à 2 m', true],
+            ['la haute mer, loin des côtes', false],
+            ['un vent de force 8 et des vagues de 4 m', false],
+          ],
+          explanation: 'C : force 6 et 2 m. B : force 8 et 4 m ; A : au-delà ; D : force 4 et 0,3 m.',
+        },
+        {
+          prompt: 'Le nombre maximal de personnes à bord :',
+          statements: [
+            ['figure sur la plaque du constructeur', true],
+            ['figure sur le permis du pilote', false],
+            ['est libre tant que chacun a son gilet', false],
+            ['dépend de la météo du jour et du chef de bord', false],
+          ],
+          explanation: 'La plaque du constructeur donne la catégorie et le nombre maximal de personnes.',
+        },
+      ],
     },
     {
       id: 'fuel', name: 'Autonomie en carburant', visual: picto('fuel', 'reglementation'),
@@ -74,6 +142,18 @@ export const reglementation = quizCourse({
       statements: [
         ['La mer formée augmente la consommation de carburant.', true],
         ['On peut partir avec juste assez de carburant pour l’aller-retour.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Je prépare une sortie de 2 heures :',
+          statements: [
+            ['je pars avec le plein', true],
+            ['je garde une marge de sécurité', true],
+            ['je prends juste de quoi faire l’aller-retour', false],
+            ['par mer calme, pas besoin de réserve', false],
+          ],
+          explanation: 'Toujours le plein et une marge : vent, mer et vitesse font grimper la consommation.',
+        },
       ],
     },
     {
@@ -87,6 +167,18 @@ export const reglementation = quizCourse({
         ['Le pilote doit adapter sa vitesse à la visibilité et au trafic.', true],
         ['Le défaut de maîtrise ne concerne que les ports.', false],
       ],
+      exam: [
+        {
+          prompt: 'Depuis juin 2026, à la barre d’un bateau à moteur :',
+          statements: [
+            ['l’ivresse manifeste est une infraction', true],
+            ['j’adapte ma vitesse aux circonstances', true],
+            ['un taux d’alcool chiffré s’applique, comme sur la route', false],
+            ['seuls les accidents sont sanctionnés', false],
+          ],
+          explanation: 'Ivresse manifeste et défaut de maîtrise sont des contraventions, sans taux chiffré : l’agent juge sur des signes.',
+        },
+      ],
     },
     {
       id: 'divers', name: 'Plongeurs', visual: picto('mask', 'reglementation'),
@@ -98,6 +190,18 @@ export const reglementation = quizCourse({
       statements: [
         ['Le pavillon Alpha signale des plongeurs.', true],
         ['On peut passer à pleine vitesse près d’un pavillon Alpha si on ne voit pas de bulles.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Un bateau arbore le pavillon blanc et bleu « Alpha » :',
+          statements: [
+            ['des plongeurs sont sous l’eau', true],
+            ['je passe vite si je ne vois pas de bulles', false],
+            ['le bateau est en détresse', false],
+            ['je peux mouiller juste à côté', false],
+          ],
+          explanation: 'Pavillon Alpha : plongeurs. On ralentit et on reste à bonne distance.',
+        },
       ],
     },
     {
@@ -111,6 +215,18 @@ export const reglementation = quizCourse({
         ['Les personnes tractées portent un gilet de couleur vive.', true],
         ['Un pilote seul peut tracter une bouée s’il regarde dans son rétroviseur.', false],
       ],
+      exam: [
+        {
+          prompt: 'Je tracte un skieur nautique :',
+          statements: [
+            ['nous sommes deux à bord, d’au moins 16 ans', true],
+            ['l’un conduit, l’autre surveille le skieur', true],
+            ['je peux tracter seul, en surveillant au rétroviseur', false],
+            ['le skieur peut se passer de gilet s’il sait nager', false],
+          ],
+          explanation: 'Deux personnes d’au moins 16 ans : un pilote, un observateur. Gilet de couleur vive pour les tractés.',
+        },
+      ],
     },
     {
       id: 'locks', name: 'Passer une écluse', visual: picto('trafficLight', 'reglementation'),
@@ -122,6 +238,28 @@ export const reglementation = quizCourse({
       statements: [
         ['On n’entre dans une écluse qu’au feu vert ou sur instruction de l’éclusier.', true],
         ['Dans le sas, on peut laisser le bateau dériver sans l’amarrer.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Feux rouge et vert allumés ensemble à l’entrée d’une écluse :',
+          statements: [
+            ['l’écluse se prépare', true],
+            ['je n’entre pas encore', true],
+            ['j’entre tout de suite', false],
+            ['l’écluse est fermée pour la journée', false],
+          ],
+          explanation: 'Rouge : interdit. Rouge et vert : préparation. Vert : on entre.',
+        },
+        {
+          prompt: 'Dans le sas d’une écluse :',
+          statements: [
+            ['mon moteur est arrêté', true],
+            ['je garde le moteur au ralenti pour rester au centre', false],
+            ['je laisse le bateau dériver sans l’amarrer', false],
+            ['je range mes défenses', false],
+          ],
+          explanation: 'Dans le sas : amarré, défenses en place, moteur arrêté, et on suit l’éclusier.',
+        },
       ],
     },
   ],

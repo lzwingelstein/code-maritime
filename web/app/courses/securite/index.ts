@@ -26,6 +26,18 @@ export const securite = quizCourse({
         ['À 5 milles d’un abri, il faut l’armement côtier.', true],
         ['L’armement basique suffit jusqu’à 6 milles d’un abri.', false],
       ],
+      exam: [
+        {
+          prompt: 'Je navigue à 4 milles d’un abri, avec mon permis côtier :',
+          statements: [
+            ['il me faut l’armement côtier', true],
+            ['je dépasse la limite de mon permis', false],
+            ['l’armement basique suffit', false],
+            ['il me faut l’armement semi-hauturier', false],
+          ],
+          explanation: 'Côtier : de 2 à moins de 6 milles d’un abri, la limite du permis côtier.',
+        },
+      ],
     },
     {
       id: 'eif', name: 'Gilets : équipement individuel de flottabilité', visual: picto('vest', 'securite'),
@@ -39,6 +51,18 @@ export const securite = quizCourse({
         ['Un enfant de 30 kg ou moins doit porter un gilet de 100 N, même près de l’abri.', true],
         ['En côtier, un gilet de 50 N suffit pour un adulte.', false],
       ],
+      exam: [
+        {
+          prompt: 'En côtier, à bord : deux adultes et un enfant de 25 kg. Il faut :',
+          statements: [
+            ['un gilet de 100 N par adulte', true],
+            ['un gilet de 100 N pour l’enfant', true],
+            ['des gilets de 50 N pour les adultes', false],
+            ['pas de gilet pour l’enfant s’il reste assis', false],
+          ],
+          explanation: 'En côtier, 100 N pour tous ; un enfant de 30 kg ou moins porte un 100 N partout.',
+        },
+      ],
     },
     {
       id: 'light', name: 'Dispositif lumineux', visual: picto('flashlight', 'securite'),
@@ -50,6 +74,18 @@ export const securite = quizCourse({
       statements: [
         ['Un cyalume fixé au gilet peut servir de dispositif lumineux individuel.', true],
         ['Le dispositif lumineux n’est obligatoire qu’au-delà de 2 milles.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Le dispositif lumineux obligatoire :',
+          statements: [
+            ['est étanche', true],
+            ['tient au moins 6 heures', true],
+            ['n’est exigé qu’au-delà de 2 milles', false],
+            ['doit être rechargeable par USB', false],
+          ],
+          explanation: 'Lampe étanche d’au moins 6 h, pour le bord ou une par personne portée ou fixée au gilet.',
+        },
       ],
     },
     {
@@ -64,6 +100,18 @@ export const securite = quizCourse({
         ['Un dispositif d’assèchement manuel (écope, seau ou pompe) fait partie de l’armement basique.', true],
         ['Les feux rouges à main font partie de l’armement basique.', false],
       ],
+      exam: [
+        {
+          prompt: 'Je pars à 1 mille d’un abri, en Bretagne. L’armement comprend :',
+          statements: [
+            ['un dispositif de remorquage', true],
+            ['de quoi connaître la marée', true],
+            ['trois feux rouges à main', false],
+            ['un compas magnétique étanche', false],
+          ],
+          explanation: 'Basique : gilets, lampe, extincteur, écope, remorquage, mouillage, marée (sauf Méditerranée). Feux à main et compas : côtier.',
+        },
+      ],
     },
     {
       id: 'kill-cord', name: 'Coupe-circuit', visual: picto('cord', 'securite'),
@@ -75,6 +123,18 @@ export const securite = quizCourse({
       statements: [
         ['Le coupe-circuit doit être attaché au pilote dès que le moteur tourne.', true],
         ['Le coupe-circuit peut rester accroché au tableau de bord pendant la navigation.', false],
+      ],
+      exam: [
+        {
+          prompt: 'Je pilote un semi-rigide équipé d’un coupe-circuit, moteur en marche :',
+          statements: [
+            ['il est attaché à mon poignet, ma jambe ou mon gilet', true],
+            ['il reste accroché au tableau de bord, prêt à servir', false],
+            ['je le retire pendant la navigation pour être plus libre', false],
+            ['seul le pilote a besoin de savoir où est le second', false],
+          ],
+          explanation: 'Attaché au pilote dès que le moteur tourne ; tout le monde à bord sait où est le second.',
+        },
       ],
     },
     {
@@ -89,6 +149,28 @@ export const securite = quizCourse({
         ['L’armement côtier comprend un compas magnétique étanche.', true],
         ['En armement côtier, une carte routière de la région remplace les cartes marines.', false],
       ],
+      exam: [
+        {
+          prompt: 'Je passe de l’armement basique à l’armement côtier. J’ajoute :',
+          statements: [
+            ['trois feux rouges à main', true],
+            ['une bouée de sauvetage', true],
+            ['un GPS à la place du compas', false],
+            ['une carte routière de la région', false],
+          ],
+          explanation: 'Côtier : bouée, 3 feux rouges à main, compas magnétique étanche, cartes marines officielles, RIPAM et document balisage.',
+        },
+        {
+          prompt: 'En armement côtier, le compas magnétique :',
+          statements: [
+            ['est obligatoire, et étanche', true],
+            ['peut être remplacé par un GPS', false],
+            ['n’est exigé qu’au-delà de 6 milles', false],
+            ['n’est exigé que de nuit', false],
+          ],
+          explanation: 'Le texte exige un compas magnétique étanche ; il ne prévoit pas de GPS à la place.',
+        },
+      ],
     },
     {
       id: 'man-overboard', name: 'Un homme à la mer', visual: picto('lifebuoy', 'securite'),
@@ -102,6 +184,28 @@ export const securite = quizCourse({
         ['En approchant d’une personne dans l’eau, on débraye pour éloigner l’hélice.', true],
         ['On garde le moteur embrayé jusqu’à toucher la personne pour aller plus vite.', false],
         ['En mer, la VHF canal 16 reste prioritaire sur le téléphone pour alerter le CROSS.', true],
+      ],
+      exam: [
+        {
+          prompt: 'Quelqu’un tombe à l’eau. Je dois :',
+          statements: [
+            ['crier « un homme à la mer » et lancer la bouée', true],
+            ['désigner quelqu’un qui ne le quitte pas des yeux', true],
+            ['plonger aussitôt pour le rejoindre à la nage', false],
+            ['garder le moteur embrayé pour arriver plus vite', false],
+          ],
+          explanation: 'Crier, lancer la bouée, garder le contact visuel, débrayer près de la personne, noter la position, alerter.',
+        },
+        {
+          prompt: 'Pour alerter les secours en mer :',
+          statements: [
+            ['la VHF canal 16 est prioritaire', true],
+            ['le téléphone passe avant la VHF', false],
+            ['je compose le 17 au téléphone', false],
+            ['j’attends d’être rentré au port', false],
+          ],
+          explanation: 'En mer : VHF canal 16 d’abord ; au téléphone, le 196 joint le CROSS.',
+        },
       ],
     },
   ],

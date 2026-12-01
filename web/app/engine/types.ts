@@ -6,8 +6,11 @@
  */
 export interface BaseExercise {
   cardId: string
+  /** The expected choice id; for a multiple-answer question, `answerKey()` of every right choice id. */
   answer: string
   choices: { id: string }[]
+  /** Tick one or more choices (`toggle`); right only when exactly the right ones are ticked. */
+  multiple?: boolean
 }
 
 export type Step<E extends BaseExercise> =

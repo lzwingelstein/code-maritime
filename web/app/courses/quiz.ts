@@ -1,10 +1,12 @@
 /**
  * Quiz course factory: a course written as cards with authored multiple-choice questions and true/false statements.
  * For units that are mostly rules and numbers (safety, regulations, VHF, weather…).
- * Two kinds: qcm (one authored question, its answer and up to three wrong choices) and truefalse.
+ * Three kinds: qcm (one authored question, its answer and up to three wrong choices), truefalse, and exam
+ * (an authored question in the official format: four statements, one or two to tick). A lesson whose cards have
+ * exam-format questions ends with up to two of them; the review mixes them in.
  */
 import { shuffle, type Random } from '~/engine/random'
-import { plain, trueFalse } from './shared'
+import { examExercise, plain, reachedIn, trueFalse, type ExamQuestion } from './shared'
 import type { Course, CourseExercise, Lesson, Tip, Visual } from './types'
 
 export interface QuizQuestion {
@@ -27,6 +29,8 @@ export interface QuizCard {
   note?: string
   questions: QuizQuestion[]
   statements: [string, boolean][]
+  /** Questions in the format of the exam. */
+  exam?: ExamQuestion[]
 }
 
 export interface QuizLessonDef {
@@ -54,18 +58,21 @@ export function quizCourse(def: {
 }): QuizCourse {
   const byId = new Map(def.cards.map(c => [c.id, c]))
 
-  const lessons: Lesson[] = def.lessons.map(l => ({
-    id: l.id,
-    title: l.title,
-    icon: l.icon,
-    tip: l.tip,
-    firstKind: 'qcm',
-    plan: { cards: l.cards, count: l.count ?? 8, kinds: ['qcm', 'qcm', 'truefalse'], tip: !!l.tip, review: l.review },
-  }))
+  const lessons: Lesson[] = def.lessons.map((l) => {
+    const withExam = l.cards.filter(id => byId.get(id)?.exam?.length).length
+    const plan: Lesson['plan'] = {
+      cards: l.cards, count: l.count ?? 8, kinds: ['qcm', 'qcm', 'truefalse'], tip: !!l.tip, review: l.review,
+    }
+    if (withExam && l.review) plan.kinds = ['exam', 'exam', ...plan.kinds]
+    else if (withExam) plan.closing = { kinds: ['exam'], count: Math.min(2, withExam) }
+    return { id: l.id, title: l.title, icon: l.icon, tip: l.tip, firstKind: 'qcm', plan }
+  })
+  const order = def.lessons.map(l => l.id)
 
-  const generate = (cardId: string, kind: string, rng: Random, index?: number): CourseExercise | null => {
+  const generate = (lesson: Lesson) => (cardId: string, kind: string, rng: Random, index?: number): CourseExercise | null => {
     const card = byId.get(cardId)
     if (!card) return null
+    if (kind === 'exam') return examExercise(card.id, card.exam, rng, index, reachedIn(order, lesson))
     if (kind === 'truefalse') return trueFalse(card.id, card.statements, rng, index, plain(card.intro))
     if (kind !== 'qcm') return null
     const i = index ?? Math.floor(rng() * card.questions.length)
@@ -89,6 +96,6 @@ export function quizCourse(def: {
       const c = byId.get(id)!
       return { name: c.name, intro: c.intro, visual: c.visual, note: c.note, badge: def.badge }
     },
-    generator: () => generate,
+    generator: generate,
   }
 }

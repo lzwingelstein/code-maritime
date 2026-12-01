@@ -1,14 +1,19 @@
 /**
- * Turns a mark and an exercise kind into a question. Six kinds:
+ * Turns a mark and an exercise kind into a question. Seven kinds:
  * identify (mark → name), find (name → mark), side (where to pass), light (night light → mark),
- * meaning (what it means → mark) and truefalse (a statement about the mark).
+ * meaning (what it means → mark), truefalse (a statement about the mark)
+ * and exam (an authored question in the official format: four statements, one or two to tick).
  */
 import type { Random } from '~/engine/random'
-import { familyPool, options, plain, trueFalse } from '../shared'
+import { examExercise, familyPool, options, plain, reachedIn, trueFalse } from '../shared'
 import type { CourseExercise, Generator, Lesson, Visual } from '../types'
+import { EXAM_QUESTIONS } from './exam-questions'
 import { MARK_IDS, MARKS, SIDE_LABELS, type MarkId } from './marks'
 
-export const KINDS = ['identify', 'find', 'side', 'light', 'meaning', 'truefalse'] as const
+export const KINDS = ['identify', 'find', 'side', 'light', 'meaning', 'truefalse', 'exam'] as const
+
+/** Lesson ids in path order (exam-format questions open from their lesson on). */
+export const LESSON_ORDER = ['laterales', 'voyants', 'cardinales', 'feux-cardinaux', 'autres', 'revision']
 export type Kind = typeof KINDS[number]
 
 /** Lessons of this course may show topmarks only. */
@@ -27,6 +32,8 @@ function explain(id: MarkId, kind: string): string {
 
 export function exerciseGenerator(lesson: BalisageLesson): Generator {
   const topOnly = !!lesson.topOnly
+  // Exam-format questions open lesson by lesson; the review (also used by practice and the mock exam) asks them all.
+  const reached = reachedIn(LESSON_ORDER, lesson)
   const pool = (id: MarkId) => lesson.plan.review
     ? familyPool(MARK_IDS, m => MARKS[m].family, id)
     : lesson.plan.cards as MarkId[]
@@ -76,6 +83,8 @@ export function exerciseGenerator(lesson: BalisageLesson): Generator {
         }
       case 'truefalse':
         return trueFalse(id, mark.statements, rng, statement, plain(mark.intro))
+      case 'exam':
+        return examExercise(id, EXAM_QUESTIONS[id], rng, statement, reached)
       default:
         return null
     }
